@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudia con Santi</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:          #0b0b12;
+            --surface:     #111120;
+            --surface2:    #181828;
+            --surface3:    #1f1f35;
+            --border:      #232338;
+            --border2:     #2e2e50;
+            --accent:      #7c3aed;
+            --accent2:     #6d28d9;
+            --accent-glow: rgba(124,58,237,0.22);
+            --cyan:        #06b6d4;
+            --cyan-dim:    rgba(6,182,212,0.15);
+            --green:       #10b981;
+            --green-dim:   rgba(16,185,129,0.12);
+            --red:         #ef4444;
+            --red-dim:     rgba(239,68,68,0.12);
+            --yellow:      #f59e0b;
+            --text:        #e2e8f0;
+            --text-dim:    #94a3b8;
+            --text-muted:  #4b5563;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        #app { min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* ─── HEADER ─────────────────────────────────── */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            flex-shrink: 0;
+        }
+
+        .logo { font-size: 1rem; font-weight: 700; letter-spacing: -0.3px; }
+        .logo em { color: var(--accent); font-style: normal; }
+
+        #btn-home {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border2);
+            color: var(--text-dim);
+            padding: 5px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: border-color .18s, color .18s;
+        }
+        #btn-home:hover { border-color: var(--accent); color: var(--text); }
+
+        /* ─── SCREENS ────────────────────────────────── */
+        .screen { display: none; flex: 1; flex-direction: column; align-items: center; }
+        .screen.active { display: flex; }
+
+        /* ─── SHARED LAYOUT ──────────────────────────── */
+        .page-wrap {
+            width: 100%;
+            max-width: 860px;
+            padding: 44px 24px 72px;
+        }
+
+        .page-title {
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 6px;
+        }
+        .page-title em { color: var(--accent); font-style: normal; }
+
+        .page-sub {
+            color: var(--text-dim);
+            font-size: 0.88rem;
+            margin-bottom: 36px;
+        }
+
+        /* ─── MENU ───────────────────────────────────── */
+        #screen-menu .page-wrap { padding-top: 52px; }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 12px;
+        }
+
+        .subject-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 18px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .18s, border-color .18s, box-shadow .18s;
+        }
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--sc, var(--border));
+        }
+        .subject-card.on { cursor: pointer; }
+        .subject-card.on:hover {
+            transform: translateY(-2px);
+            border-color: var(--sc);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+        }
+        .subject-card.off { opacity: 0.42; cursor: not-allowed; }
+
+        .sc-name { font-size: 0.92rem; font-weight: 600; margin-bottom: 4px; }
+        .sc-tag {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+        .subject-card.on .sc-tag { color: var(--sc); }
+
+        /* ─── SUBJECT (topic list) ───────────────────── */
+        #screen-subject .page-wrap { max-width: 680px; }
+
+        .breadcrumb {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .breadcrumb span { color: var(--text-dim); }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .topic-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px 20px;
+            transition: all .18s;
+        }
+        .topic-card.on { cursor: pointer; }
+        .topic-card.on:hover {
+            border-color: var(--green);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+        }
+        .topic-card.off { opacity: 0.4; cursor: not-allowed; }
+
+        .tc-badge {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .tc-badge.active { background: var(--green-dim); color: var(--green); }
+        .tc-badge.soon   { background: var(--accent-glow); color: #a78bfa; }
+
+        .tc-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 5px; }
+        .tc-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+
+        /* ─── QUIZ ───────────────────────────────────── */
+        #screen-quiz { padding-top: 0; }
+        #screen-quiz .page-wrap { max-width: 660px; padding-top: 32px; }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .quiz-prog-wrap { flex: 1; }
+        .quiz-prog-label {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        .quiz-prog-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .quiz-prog-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--cyan));
+            border-radius: 2px;
+            transition: width .4s ease;
+        }
+        .quiz-score-box { text-align: right; }
+        .quiz-score-num { font-size: 1.3rem; font-weight: 800; color: var(--cyan); }
+        .quiz-score-lbl { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+
+        .q-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 14px;
+        }
+        .q-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-bottom: 13px;
+        }
+        .q-badge.mc { background: var(--cyan-dim); color: var(--cyan); }
+        .q-badge.tf { background: var(--accent-glow); color: #a78bfa; }
+
+        .q-text { font-size: 1rem; font-weight: 500; line-height: 1.65; }
+
+        .opts { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+
+        .opt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 15px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: var(--text);
+            text-align: left;
+            transition: border-color .13s, background .13s;
+            width: 100%;
+        }
+        .opt:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: rgba(124,58,237,0.07);
+        }
+        .opt-lbl {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: background .13s, color .13s;
+        }
+        .opt:hover:not(:disabled) .opt-lbl { background: var(--accent); color: #fff; }
+        .opt.correct { border-color: var(--green); background: var(--green-dim); }
+        .opt.correct .opt-lbl { background: var(--green); color: #fff; }
+        .opt.wrong   { border-color: var(--red); background: var(--red-dim); }
+        .opt.wrong   .opt-lbl { background: var(--red); color: #fff; }
+        .opt.reveal  { border-color: var(--green); background: var(--green-dim); }
+        .opt.reveal  .opt-lbl { background: var(--green); color: #fff; }
+        .opt:disabled { cursor: default; }
+
+        .feedback {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .feedback.ok  { display: block; background: var(--green-dim); border: 1px solid rgba(16,185,129,.28); color: #6ee7b7; }
+        .feedback.bad { display: block; background: var(--red-dim);   border: 1px solid rgba(239,68,68,.28);  color: #fca5a5; }
+
+        .btn-next {
+            display: none;
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .18s, transform .18s;
+        }
+        .btn-next:hover { background: var(--accent2); transform: translateY(-1px); }
+
+        /* ─── RESULTS ────────────────────────────────── */
+        #screen-results .page-wrap { max-width: 680px; }
+
+        .results-top {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .score-ring {
+            flex-shrink: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--border2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .score-ring.ex  { border-color: var(--green);  box-shadow: 0 0 22px rgba(16,185,129,.3); }
+        .score-ring.gd  { border-color: var(--cyan);   box-shadow: 0 0 22px rgba(6,182,212,.3); }
+        .score-ring.avg { border-color: var(--yellow);  box-shadow: 0 0 22px rgba(245,158,11,.3); }
+        .score-ring.low { border-color: var(--red);    box-shadow: 0 0 22px rgba(239,68,68,.3); }
+
+        .ring-pts  { font-size: 1.7rem; font-weight: 800; line-height: 1; }
+        .ring-of   { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+        .results-info { flex: 1; }
+        .results-verdict { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .results-msg { font-size: 0.84rem; color: var(--text-dim); margin-bottom: 14px; }
+
+        .stats-row { display: flex; gap: 10px; }
+        .stat {
+            background: var(--surface2);
+            border-radius: 8px;
+            padding: 10px 14px;
+            text-align: center;
+            flex: 1;
+        }
+        .stat-n { font-size: 1.1rem; font-weight: 700; }
+        .stat-l { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+        .stat.g .stat-n { color: var(--green); }
+        .stat.r .stat-n { color: var(--red); }
+        .stat.b .stat-n { color: var(--cyan); }
+
+        .results-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .btn-retry {
+            flex: 1;
+            padding: 12px;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .18s;
+        }
+        .btn-retry:hover { background: var(--accent2); }
+        .btn-menu {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border2);
+            border-radius: 10px;
+            color: var(--text-dim);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color .18s, color .18s;
+        }
+        .btn-menu:hover { border-color: var(--text-dim); color: var(--text); }
+
+        /* Review list */
+        .review-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .review-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .review-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: grid;
+            grid-template-columns: 28px 1fr;
+            gap: 12px;
+            align-items: start;
+        }
+        .review-item.ok  { border-left: 3px solid var(--green); }
+        .review-item.bad { border-left: 3px solid var(--red); }
+
+        .review-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .review-item.ok  .review-icon { background: var(--green-dim); color: var(--green); }
+        .review-item.bad .review-icon { background: var(--red-dim);   color: var(--red); }
+
+        .review-body {}
+        .review-q { font-size: 0.85rem; font-weight: 500; margin-bottom: 7px; line-height: 1.5; }
+
+        .review-answers { display: flex; flex-direction: column; gap: 3px; }
+        .review-line { font-size: 0.78rem; }
+        .review-line .lbl { color: var(--text-muted); }
+        .review-line .val-ok  { color: var(--green); font-weight: 600; }
+        .review-line .val-bad { color: var(--red); font-weight: 600; }
+        .review-exp {
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+            padding: 8px 10px;
+            background: var(--surface2);
+            border-radius: 6px;
+        }
+
+        /* ─── RESPONSIVE ─────────────────────────────── */
+        @media (max-width: 520px) {
+            .subject-grid { grid-template-columns: repeat(2, 1fr); }
+            .results-top { flex-direction: column; align-items: flex-start; }
+            .results-actions { flex-direction: column; }
+            .q-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+
+    <header>
+        <div class="logo">Estudia con <em>Santi</em></div>
+        <button id="btn-home">Volver al menú</button>
+    </header>
+
+    <!-- ═══ MENÚ ═══════════════════════════════════════════ -->
+    <div id="screen-menu" class="screen active">
+        <div class="page-wrap">
+            <h1 class="page-title">Elige una <em>materia</em></h1>
+            <p class="page-sub">Practica con pruebas simuladas y mejora tu puntaje.</p>
+            <div class="subject-grid" id="subject-grid"></div>
+        </div>
+    </div>
+
+    <!-- ═══ MATERIA (temas) ══════════════════════════════════ -->
+    <div id="screen-subject" class="screen">
+        <div class="page-wrap">
+            <div class="breadcrumb">Menu &rsaquo; <span id="breadcrumb-name"></span></div>
+            <h1 class="page-title" id="subject-title"></h1>
+            <p class="page-sub" id="subject-sub"></p>
+            <div class="topic-grid" id="topic-grid"></div>
+        </div>
+    </div>
+
+    <!-- ═══ QUIZ ════════════════════════════════════════════ -->
+    <div id="screen-quiz" class="screen">
+        <div class="page-wrap">
+            <div class="quiz-header">
+                <div class="quiz-prog-wrap">
+                    <div class="quiz-prog-label">Pregunta <span id="q-num">1</span> de <span id="q-of">10</span></div>
+                    <div class="quiz-prog-bar">
+                        <div class="quiz-prog-fill" id="prog-fill" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="quiz-score-box">
+                    <div class="quiz-score-num" id="live-pts">0</div>
+                    <div class="quiz-score-lbl">puntos</div>
+                </div>
+            </div>
+
+            <div class="q-card">
+                <div id="q-badge" class="q-badge"></div>
+                <div id="q-text" class="q-text"></div>
+                <div id="opts" class="opts"></div>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+            <button id="btn-next" class="btn-next">Siguiente pregunta</button>
+        </div>
+    </div>
+
+    <!-- ═══ RESULTADOS ═══════════════════════════════════════ -->
+    <div id="screen-results" class="screen">
+        <div class="page-wrap">
+            <div class="results-top">
+                <div id="score-ring" class="score-ring">
+                    <div id="ring-pts"  class="ring-pts"></div>
+                    <div id="ring-of"   class="ring-of"></div>
+                </div>
+                <div class="results-info">
+                    <div id="res-verdict" class="results-verdict"></div>
+                    <div id="res-msg"     class="results-msg"></div>
+                    <div class="stats-row">
+                        <div class="stat g"><div id="s-ok"  class="stat-n">0</div><div class="stat-l">Correctas</div></div>
+                        <div class="stat r"><div id="s-bad" class="stat-n">0</div><div class="stat-l">Incorrectas</div></div>
+                        <div class="stat b"><div id="s-pct" class="stat-n">0%</div><div class="stat-l">Logro</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn-retry" id="btn-retry">Repetir prueba (orden aleatorio)</button>
+                <button class="btn-menu"  onclick="goHome()">Volver al menú</button>
+            </div>
+
+            <div class="review-title">Revision de respuestas</div>
+            <div class="review-list" id="review-list"></div>
+        </div>
+    </div>
+
+</div>
+<script>
+// ════════════════════════════════════════════════════════════
+//  DATOS — MATERIAS
+// ════════════════════════════════════════════════════════════
+const SUBJECTS = [
+    {
+        id: 'bio', name: 'Biología', color: '#10b981', active: true,
+        grade: '8° Básico',
+        topics: [
+            {
+                id: 'celula', name: 'La Célula', active: true,
+                desc: '20 preguntas · Selección múltiple y V/F'
+            },
+            { id: 'genetica',   name: 'Genética y Herencia',  active: false, desc: 'Próximamente' },
+            { id: 'ecosistema', name: 'Ecosistemas',           active: false, desc: 'Próximamente' },
+            { id: 'cuerpo',     name: 'El Cuerpo Humano',      active: false, desc: 'Próximamente' },
+        ]
+    },
+    { id: 'math', name: 'Matemática', color: '#f59e0b', active: false },
+    { id: 'lang', name: 'Lenguaje',   color: '#ec4899', active: false },
+    { id: 'phys', name: 'Física',     color: '#06b6d4', active: false },
+    { id: 'chem', name: 'Química',    color: '#8b5cf6', active: false },
+    { id: 'hist', name: 'Historia',   color: '#f97316', active: false },
+    { id: 'eng',  name: 'Inglés',     color: '#3b82f6', active: false },
+];
+
+// ════════════════════════════════════════════════════════════
+//  BANCO DE PREGUNTAS — LA CÉLULA (8° básico Chile)
+//  type: 'mc' | 'tf'
+//  ans:  index (mc) | true/false (tf)
+//  exp:  explicación que se muestra en el review final
+// ════════════════════════════════════════════════════════════
+const CELULA_BANK = [
+    // ── Selección múltiple ──────────────────────────────────
+    {
+        type: 'mc',
+        q: '¿Quién descubrió la célula y en qué año?',
+        opts: ['Anton van Leeuwenhoek, 1673', 'Robert Hooke, 1665', 'Matthias Schleiden, 1838', 'Rudolf Virchow, 1855'],
+        ans: 1,
+        exp: 'Robert Hooke observó en 1665 pequeñas celdillas en una lámina de corcho usando un microscopio rudimentario.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué observó Anton van Leeuwenhoek en agua estancada?',
+        opts: ['Células vegetales muertas', 'La estructura del núcleo celular', 'Organismos vivos a los que llamó "animálculos"', 'La bicapa de fosfolípidos'],
+        ans: 2,
+        exp: 'Leeuwenhoek fue el primero en observar microorganismos vivos en movimiento, que denominó animálculos.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál de los siguientes NO es un postulado de la Teoría Celular?',
+        opts: [
+            'Todo ser vivo está formado por una o más células',
+            'La célula es la unidad estructural y funcional de los seres vivos',
+            'Toda célula proviene de otra célula preexistente',
+            'Las células vegetales son más complejas que las animales'
+        ],
+        ans: 3,
+        exp: 'Los tres postulados de la Teoría Celular (Schleiden, Schwann, Virchow) no incluyen comparaciones de complejidad entre tipos celulares.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué característica define a las células procariontes?',
+        opts: [
+            'Tienen núcleo rodeado por membrana nuclear',
+            'Solo existen en organismos pluricelulares',
+            'No tienen núcleo definido; el material genético está en el citoplasma',
+            'Poseen mitocondrias y cloroplastos'
+        ],
+        ans: 2,
+        exp: 'Las células procariontes (como las bacterias) carecen de membrana nuclear; su ADN flota directamente en el citoplasma.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué organelo celular se encarga de producir energía (ATP) a través de la respiración celular?',
+        opts: ['Cloroplasto', 'Aparato de Golgi', 'Mitocondria', 'Lisosoma'],
+        ans: 2,
+        exp: 'La mitocondria es la "central energética" de la célula: convierte glucosa en ATP mediante la respiración celular.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué organelo realiza la fotosíntesis y está presente SOLO en células vegetales?',
+        opts: ['Mitocondria', 'Ribosoma', 'Vacuola central', 'Cloroplasto'],
+        ans: 3,
+        exp: 'Los cloroplastos contienen clorofila y convierten la energía lumínica en glucosa. No existen en células animales.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál de los siguientes organelos es EXCLUSIVO de las células animales?',
+        opts: ['Pared celular', 'Vacuola central', 'Cloroplasto', 'Centriolos'],
+        ans: 3,
+        exp: 'Los centriolos intervienen en la división celular y solo se encuentran en células animales y algunos hongos y algas.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cómo se denomina el modelo que describe la estructura de la membrana plasmática?',
+        opts: ['Modelo de doble hélice', 'Modelo mosaico fluido', 'Modelo de bicapa rígida', 'Modelo de permeabilidad total'],
+        ans: 1,
+        exp: 'El modelo del mosaico fluido (Singer y Nicolson, 1972) describe la membrana como una bicapa de fosfolípidos donde las proteínas flotan como un mosaico.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál de los siguientes es un ejemplo de transporte ACTIVO?',
+        opts: ['Difusión simple', 'Ósmosis', 'Difusión facilitada', 'Bomba sodio-potasio'],
+        ans: 3,
+        exp: 'La bomba sodio-potasio mueve iones contra su gradiente de concentración, lo que requiere gasto de energía (ATP).'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué tejido vegetal conduce el agua y los minerales absorbidos por la raíz hacia el resto de la planta?',
+        opts: ['Floema', 'Tejido fundamental', 'Xilema', 'Tejido dérmico'],
+        ans: 2,
+        exp: 'El xilema transporta agua y minerales de la raíz hacia hojas y tallos. El floema, en cambio, lleva la savia elaborada (azúcares).'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué es la ósmosis?',
+        opts: [
+            'Movimiento de proteínas a través de la membrana con gasto de energía',
+            'Movimiento de agua a través de una membrana semipermeable a favor de su gradiente de concentración',
+            'Transporte de glucosa en contra del gradiente',
+            'Entrada de partículas grandes mediante vesículas'
+        ],
+        ans: 1,
+        exp: 'La ósmosis es un tipo de transporte pasivo en que el agua se mueve desde donde hay mayor concentración de agua hacia donde hay menor, a través de una membrana semipermeable.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál de las siguientes estructuras está presente en células VEGETALES pero NO en células animales?',
+        opts: ['Mitocondria', 'Ribosoma', 'Pared celular', 'Núcleo'],
+        ans: 2,
+        exp: 'La pared celular (compuesta de celulosa) es exclusiva de células vegetales y les da rigidez. También poseen vacuola grande y cloroplastos, ausentes en animales.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué proceso permite a la célula ingerir partículas grandes del exterior envolviéndolas en una vesícula?',
+        opts: ['Exocitosis', 'Difusión facilitada', 'Endocitosis', 'Ósmosis'],
+        ans: 2,
+        exp: 'En la endocitosis la membrana envuelve partículas externas formando una vesícula. La exocitosis hace lo inverso: expulsa contenido al exterior.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué son las células madre?',
+        opts: [
+            'Células muy antiguas que ya no se dividen',
+            'Células sin núcleo especializadas en producir energía',
+            'Células no especializadas con capacidad de diferenciarse en distintos tipos celulares',
+            'Células exclusivas de organismos unicelulares'
+        ],
+        ans: 2,
+        exp: 'Las células madre (stem cells) son indiferenciadas y tienen la capacidad de dar origen a distintos tipos celulares especializados.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál es la función de los lisosomas?',
+        opts: [
+            'Sintetizar proteínas',
+            'Realizar la fotosíntesis',
+            'Almacenar agua y nutrientes',
+            'Digerir sustancias y organelos dañados mediante enzimas'
+        ],
+        ans: 3,
+        exp: 'Los lisosomas contienen enzimas hidrolíticas que degradan moléculas indeseadas, residuos y organelos deteriorados: son el sistema de reciclaje de la célula.'
+    },
+
+    // ── Verdadero / Falso ───────────────────────────────────
+    {
+        type: 'tf',
+        q: 'Las bacterias son organismos unicelulares cuyas células son de tipo eucarionte (con núcleo definido).',
+        ans: false,
+        exp: 'Las bacterias son procariontes: no tienen núcleo definido. Su material genético se encuentra directamente en el citoplasma.'
+    },
+    {
+        type: 'tf',
+        q: 'La pared celular está presente tanto en células vegetales como en células animales.',
+        ans: false,
+        exp: 'La pared celular es exclusiva de células vegetales (y hongos). Las células animales no la poseen.'
+    },
+    {
+        type: 'tf',
+        q: 'El transporte activo requiere gasto de energía (ATP) y mueve sustancias en contra de su gradiente de concentración.',
+        ans: true,
+        exp: 'Correcto. A diferencia del transporte pasivo (a favor del gradiente, sin energía), el transporte activo va "cuesta arriba" y necesita ATP.'
+    },
+    {
+        type: 'tf',
+        q: 'Robert Hooke fue el primero en observar organismos vivos en movimiento dentro del agua estancada.',
+        ans: false,
+        exp: 'Fue Anton van Leeuwenhoek quien observó organismos vivos en agua. Hooke descubrió células observando corcho con su microscopio.'
+    },
+    {
+        type: 'tf',
+        q: 'Los cloroplastos están presentes en células animales para que puedan obtener energía de la luz solar.',
+        ans: false,
+        exp: 'Los cloroplastos solo existen en células vegetales y en algunas algas. Las células animales obtienen energía de los alimentos a través de las mitocondrias.'
+    },
+    {
+        type: 'tf',
+        q: 'La membrana plasmática tiene permeabilidad selectiva: no deja pasar cualquier sustancia libremente.',
+        ans: true,
+        exp: 'Correcto. La membrana controla qué entra y qué sale, gracias a su composición de fosfolípidos y proteínas transportadoras.'
+    },
+    {
+        type: 'tf',
+        q: 'Uno de los postulados de la Teoría Celular establece que toda célula proviene de otra célula preexistente.',
+        ans: true,
+        exp: 'Correcto. Este postulado fue aportado principalmente por Rudolf Virchow (1855): "Omnis cellula e cellula".'
+    },
+    {
+        type: 'tf',
+        q: 'La difusión es un tipo de transporte activo que requiere proteínas y gasto de energía para moverse a favor del gradiente.',
+        ans: false,
+        exp: 'La difusión es transporte PASIVO: ocurre espontáneamente a favor del gradiente de concentración, sin gasto de energía.'
+    },
+    {
+        type: 'tf',
+        q: 'El floema es el tejido vascular de las plantas que transporta la savia elaborada (rica en azúcares) desde las hojas hacia el resto de la planta.',
+        ans: true,
+        exp: 'Correcto. El floema distribuye los productos de la fotosíntesis. El xilema, en cambio, sube el agua y minerales desde la raíz.'
+    },
+    {
+        type: 'tf',
+        q: 'Los centriolos son organelos presentes en células vegetales que participan en la formación del huso mitótico durante la división celular.',
+        ans: false,
+        exp: 'Los centriolos son exclusivos de células animales. Las células vegetales se dividen sin centriolos y forman el huso de otra manera.'
+    },
+];
+
+// ════════════════════════════════════════════════════════════
+//  ESTADO
+// ════════════════════════════════════════════════════════════
+let currentSubject  = null;
+let currentTopic    = null;
+let quizBank        = [];   // banco asignado al tema activo
+let quizQuestions   = [];   // las 10 seleccionadas para esta ronda
+let currentQIdx     = 0;
+let score           = 0;
+let userAnswers     = [];   // { question, userText, isCorrect }
+
+// ════════════════════════════════════════════════════════════
+//  UTILIDADES
+// ════════════════════════════════════════════════════════════
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function pickQuestions(bank, n = 10) {
+    return shuffle(bank).slice(0, n);
+}
+
+// ════════════════════════════════════════════════════════════
+//  NAVEGACIÓN
+// ════════════════════════════════════════════════════════════
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('btn-home').style.display = (id === 'screen-menu') ? 'none' : 'block';
+    window.scrollTo(0, 0);
+}
+
+function goHome() { showScreen('screen-menu'); }
+
+document.getElementById('btn-home').addEventListener('click', goHome);
+
+// ════════════════════════════════════════════════════════════
+//  MENÚ PRINCIPAL
+// ════════════════════════════════════════════════════════════
+function renderMenu() {
+    const grid = document.getElementById('subject-grid');
+    grid.innerHTML = SUBJECTS.map(s => `
+        <div class="subject-card ${s.active ? 'on' : 'off'}"
+             style="--sc:${s.color}"
+             ${s.active ? `onclick="openSubject('${s.id}')"` : ''}>
+            <div class="sc-name">${s.name}</div>
+            <div class="sc-tag">${s.active ? 'Disponible' : 'Próximamente'}</div>
+        </div>
+    `).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+//  PANTALLA DE MATERIA (temas)
+// ════════════════════════════════════════════════════════════
+function openSubject(id) {
+    const s = SUBJECTS.find(x => x.id === id);
+    if (!s || !s.active) return;
+    currentSubject = s;
+
+    document.getElementById('breadcrumb-name').textContent = s.name;
+    document.getElementById('subject-title').innerHTML     = `${s.name} <em style="color:var(--sc,#7c3aed);font-style:normal">·</em> ${s.grade}`;
+    document.getElementById('subject-sub').textContent     = 'Elige un tema para practicar.';
+
+    const grid = document.getElementById('topic-grid');
+    grid.innerHTML = (s.topics || []).map(t => `
+        <div class="topic-card ${t.active ? 'on' : 'off'}"
+             ${t.active ? `onclick="openTopic('${s.id}','${t.id}')"` : ''}>
+            <div class="tc-badge ${t.active ? 'active' : 'soon'}">${t.active ? 'Disponible' : 'Próximamente'}</div>
+            <div class="tc-name">${t.name}</div>
+            <div class="tc-desc">${t.desc}</div>
+        </div>
+    `).join('');
+
+    showScreen('screen-subject');
+}
+
+// ════════════════════════════════════════════════════════════
+//  INICIO DEL QUIZ
+// ════════════════════════════════════════════════════════════
+const TOPIC_BANKS = {
+    'bio/celula': CELULA_BANK,
+};
+
+function openTopic(subjectId, topicId) {
+    const key  = `${subjectId}/${topicId}`;
+    const bank = TOPIC_BANKS[key];
+    if (!bank) return;
+
+    const s = SUBJECTS.find(x => x.id === subjectId);
+    const t = s.topics.find(x => x.id === topicId);
+    currentTopic = { subject: s, topic: t, bankKey: key };
+    quizBank     = bank;
+
+    startQuiz();
+}
+
+function startQuiz() {
+    quizQuestions = pickQuestions(quizBank, 10);
+    currentQIdx   = 0;
+    score         = 0;
+    userAnswers   = [];
+    showScreen('screen-quiz');
+    renderQuestion();
+}
+
+// ════════════════════════════════════════════════════════════
+//  RENDER DE PREGUNTA
+// ════════════════════════════════════════════════════════════
+function renderQuestion() {
+    const q = quizQuestions[currentQIdx];
+
+    document.getElementById('q-num').textContent  = currentQIdx + 1;
+    document.getElementById('q-of').textContent   = quizQuestions.length;
+    document.getElementById('live-pts').textContent = score;
+    document.getElementById('prog-fill').style.width = (currentQIdx / quizQuestions.length * 100) + '%';
+
+    const badge = document.getElementById('q-badge');
+    if (q.type === 'mc') {
+        badge.textContent = 'Selección múltiple';
+        badge.className   = 'q-badge mc';
+    } else {
+        badge.textContent = 'Verdadero / Falso';
+        badge.className   = 'q-badge tf';
+    }
+
+    document.getElementById('q-text').textContent = q.q;
+
+    const optsEl = document.getElementById('opts');
+    if (q.type === 'mc') {
+        optsEl.innerHTML = q.opts.map((o, i) => `
+            <button class="opt" onclick="answerMC(${i})">
+                <div class="opt-lbl">${String.fromCharCode(65 + i)}</div>
+                <span>${o}</span>
+            </button>
+        `).join('');
+    } else {
+        optsEl.innerHTML = `
+            <button class="opt" onclick="answerTF(true)">
+                <div class="opt-lbl">V</div><span>Verdadero</span>
+            </button>
+            <button class="opt" onclick="answerTF(false)">
+                <div class="opt-lbl">F</div><span>Falso</span>
+            </button>
+        `;
+    }
+
+    const fb = document.getElementById('feedback');
+    fb.className   = 'feedback';
+    fb.textContent = '';
+    const nextBtn  = document.getElementById('btn-next');
+    nextBtn.style.display = 'none';
+    nextBtn.textContent   = (currentQIdx === quizQuestions.length - 1) ? 'Ver resultados' : 'Siguiente pregunta';
+}
+
+// ════════════════════════════════════════════════════════════
+//  RESPUESTA
+// ════════════════════════════════════════════════════════════
+function answerMC(chosen) {
+    const q    = quizQuestions[currentQIdx];
+    const ok   = chosen === q.ans;
+    const btns = document.querySelectorAll('.opt');
+    btns.forEach(b => b.disabled = true);
+    btns[chosen].classList.add(ok ? 'correct' : 'wrong');
+    if (!ok) btns[q.ans].classList.add('reveal');
+
+    const userText    = q.opts[chosen];
+    const correctText = q.opts[q.ans];
+    registerAnswer(q, ok, userText, correctText);
+    showFeedback(ok, q.exp);
+}
+
+function answerTF(val) {
+    const q    = quizQuestions[currentQIdx];
+    const ok   = (val === q.ans);
+    const btns = document.querySelectorAll('.opt');
+    btns.forEach(b => b.disabled = true);
+    (val ? btns[0] : btns[1]).classList.add(ok ? 'correct' : 'wrong');
+    if (!ok) (q.ans ? btns[0] : btns[1]).classList.add('reveal');
+
+    const userText    = val ? 'Verdadero' : 'Falso';
+    const correctText = q.ans ? 'Verdadero' : 'Falso';
+    registerAnswer(q, ok, userText, correctText);
+    showFeedback(ok, q.exp);
+}
+
+function registerAnswer(q, ok, userText, correctText) {
+    if (ok) score += 10;
+    userAnswers.push({ q, ok, userText, correctText });
+    document.getElementById('live-pts').textContent = score;
+}
+
+function showFeedback(ok, explanation) {
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    fb.textContent = ok ? 'Correcto' : `Incorrecto. ${explanation}`;
+
+    const nextBtn = document.getElementById('btn-next');
+    nextBtn.style.display = 'block';
+    // Update label in case this is the last question
+    nextBtn.textContent = (currentQIdx === quizQuestions.length - 1) ? 'Ver resultados' : 'Siguiente pregunta';
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+    currentQIdx++;
+    if (currentQIdx >= quizQuestions.length) showResults();
+    else renderQuestion();
+});
+
+// ════════════════════════════════════════════════════════════
+//  RESULTADOS
+// ════════════════════════════════════════════════════════════
+function showResults() {
+    const total = quizQuestions.length;
+    const ok    = userAnswers.filter(a => a.ok).length;
+    const bad   = total - ok;
+    const pct   = Math.round((ok / total) * 100);
+
+    // Tier
+    const tier = pct >= 85 ? 'ex' : pct >= 65 ? 'gd' : pct >= 45 ? 'avg' : 'low';
+    document.getElementById('score-ring').className = 'score-ring ' + tier;
+    document.getElementById('ring-pts').textContent = score;
+    document.getElementById('ring-of').textContent  = `de ${total * 10} pts`;
+
+    const msgs = {
+        ex:  ['Excelente',       'Dominaste el tema. Bien jugado.'],
+        gd:  ['Buen resultado',  'Vas bien, hay algunos puntos que repasar.'],
+        avg: ['Regular',         'Necesitas estudiar mejor los contenidos clave.'],
+        low: ['A estudiar más',  'Bastante por reforzar. Vuelve a intentarlo.'],
+    };
+    document.getElementById('res-verdict').textContent = msgs[tier][0];
+    document.getElementById('res-msg').textContent     = msgs[tier][1];
+
+    document.getElementById('s-ok').textContent  = ok;
+    document.getElementById('s-bad').textContent = bad;
+    document.getElementById('s-pct').textContent = pct + '%';
+
+    // Progress bar at 100%
+    document.getElementById('prog-fill').style.width = '100%';
+
+    // Build review list
+    const list = document.getElementById('review-list');
+    list.innerHTML = userAnswers.map((a, i) => `
+        <div class="review-item ${a.ok ? 'ok' : 'bad'}">
+            <div class="review-icon">${a.ok ? '✓' : '✗'}</div>
+            <div class="review-body">
+                <div class="review-q">${i + 1}. ${a.q.q}</div>
+                <div class="review-answers">
+                    <div class="review-line">
+                        <span class="lbl">Tu respuesta: </span>
+                        <span class="${a.ok ? 'val-ok' : 'val-bad'}">${a.userText}</span>
+                    </div>
+                    ${!a.ok ? `
+                    <div class="review-line">
+                        <span class="lbl">Correcta: </span>
+                        <span class="val-ok">${a.correctText}</span>
+                    </div>` : ''}
+                </div>
+                ${!a.ok ? `<div class="review-exp">${a.q.exp}</div>` : ''}
+            </div>
+        </div>
+    `).join('');
+
+    showScreen('screen-results');
+}
+
+document.getElementById('btn-retry').addEventListener('click', startQuiz);
+
+// ════════════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════════════
+renderMenu();
+</script>
+</body>
+</html>
