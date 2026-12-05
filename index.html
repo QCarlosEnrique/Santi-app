@@ -2121,10 +2121,17 @@ function fgEnviarSeccion(secId) {
         const st = fgEjState(e.id);
         const est = st.primer || fgEstado(e, st);
         const txt = e.partes.map((p, i) => p.t === 'txt' ? (st.v[i] || '') : null).filter(x => x !== null).join(' | ');
-        return { n: k + 1, eje: sec.id, titulo: e.id + ' ' + e.t, elegida: st.rev || st.primer ? (fgResumenResp(e, st.primerV || st.v) || '(solo explicación)') : null,
+        const vals = st.primerV || st.v;
+        const fallas = e.partes.map((p, i) => p.t !== 'txt' && !fgCheck(p, vals[i]) ? fgPlain(p.label) : null).filter(Boolean);
+        const diag = [];
+        if (fallas.length) diag.push('falló ' + fallas.join('; '));
+        if (st.self && st.self !== 'ok') diag.push('en la explicación se autoevaluó: ' + (st.self === 'mal' ? 'la tenía mal' : 'le faltó algo'));
+        const resp = fgResumenResp(e, vals);
+        return { n: k + 1, eje: sec.id, titulo: e.id + ' ' + e.t,
+            elegida: st.rev || st.primer ? (((resp || '') + (txt.trim() ? ' «' + txt.trim().slice(0, 300) + '»' : '')).trim() || '(nada)') : null,
             correcta: fgResumenCorrecta(e), ok: est === 'ok', blanco: !st.rev && !st.primer,
-            error: est === 'parcial' ? 'a medias' + (st.self ? ' (se autoevaluó: ' + FG_EST[st.self][0].toLowerCase() + ')' : '') : est === 'mal' ? 'mal al primer intento' : null,
-            intentos: st.intentos || 0, texto: txt.slice(0, 400) };
+            error: est === 'ok' ? null : (diag.join(' · ') || null),
+            intentos: st.intentos || 0 };
     });
     const r = { prueba: 'fisica-guia-' + sec.id, titulo: 'Guía Física · ' + sec.nombre, correctas: det.filter(d => d.ok).length, total: det.length,
         nota: fgNota(det.filter(d => d.ok).length, det.length), porEje: { [sec.id]: { nombre: sec.nombre, correctas: det.filter(d => d.ok).length, total: det.length } }, detalle: det };
@@ -2238,8 +2245,8 @@ function feAnalizar() {
         const txt = q.partes.map((p, i) => p.t === 'txt' ? (v[i] || '') : null).filter(x => x !== null).join(' | ');
         if (!q.papa) { porEje[q.tm].total++; if (frac === 1) porEje[q.tm].correctas++; }
         det.push({ n: 29 + k, eje: q.tm, titulo: q.t + (q.papa ? ' (corregir a mano)' : ` (${fgFmt(Math.round(pts * 10) / 10)}/${q.pts} pts)`),
-            elegida: (nums.map(([p, i]) => v[i] || '—').join(' · ') || '') + (txt ? ' «' + txt.slice(0, 300) + '»' : ''),
-            correcta: nums.map(([p]) => fgFmt(p.ans)).join(' · ') || '(desarrollo)', ok: q.papa ? !!txt.trim() : frac === 1,
+            elegida: ((nums.map(([p, i]) => v[i] || '—').join(' · ') || '') + (txt.trim() ? ' «' + txt.trim().slice(0, 300) + '»' : '')).trim(),
+            correcta: nums.map(([p]) => fgFmt(p.ans)).join(' · ') || '(ver pauta)', ok: q.papa ? false : frac === 1,
             blanco: !txt.trim() && nums.every(([p, i]) => !v[i]), error: q.papa ? 'revisar el desarrollo' : frac < 1 ? `${okN}/${nums.length} resultados correctos` : null });
     });
     const totalAuto = FE_MC.length + FE_DES.filter(q => !q.papa).reduce((a, q) => a + q.pts, 0);
