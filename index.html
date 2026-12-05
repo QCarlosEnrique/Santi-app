@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estudia con Santi</title>
+    <script>
+        // La copia de GitHub Pages no puede guardar en el servidor ni mandarle
+        // resultados al papá: siempre se usa la de la plataforma familiar.
+        if (location.hostname.endsWith('github.io')) {
+            location.replace('https://familia.quantumcelc.cl/apps/santi/index.html' + location.hash);
+        }
+    </script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -468,6 +475,97 @@
             .results-actions { flex-direction: column; }
             .q-card { padding: 20px; }
         }
+
+        /* ═══ FÍSICA — GUÍA Y ENSAYO GLOBAL (fg-) ═══════════════ */
+        #screen-fg .page-wrap, #screen-fe .page-wrap { max-width: 820px; }
+        .fg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 20px; }
+        .fg-tab { background: var(--surface2); border: 1px solid var(--border2); color: var(--text-dim); border-radius: 8px;
+                  padding: 7px 12px; font-size: .82rem; cursor: pointer; font-family: inherit; }
+        .fg-tab b { color: var(--text); font-weight: 600; }
+        .fg-tab small { display: block; font-size: .68rem; color: var(--text-muted); }
+        .fg-tab.on { border-color: var(--cyan); background: var(--cyan-dim); color: var(--text); }
+        .fg-tab.full small { color: var(--green); }
+        .fg-repaso { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 22px; }
+        .fg-repaso > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; color: var(--cyan); list-style: none; }
+        .fg-repaso > summary::before { content: '▸ '; }
+        .fg-repaso[open] > summary::before { content: '▾ '; }
+        .fg-repaso-body { padding: 0 20px 18px; font-size: .9rem; color: var(--text); }
+        .fg-repaso-body h4 { color: var(--cyan); margin: 14px 0 6px; font-size: .95rem; }
+        .fg-repaso-body ul { padding-left: 20px; }
+        .fg-repaso-body li { margin: 3px 0; }
+        .fg-formula { background: var(--surface3); border-left: 3px solid var(--cyan); border-radius: 6px; padding: 10px 14px; margin: 10px 0;
+                      font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1rem; }
+        .fg-trampa { background: var(--red-dim); border: 1px solid rgba(239,68,68,.35); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+        .fg-trampa b.t { color: #fca5a5; display: block; margin-bottom: 4px; }
+        .fg-tabla { border-collapse: collapse; margin: 10px 0; font-size: .85rem; }
+        .fg-tabla th, .fg-tabla td { border: 1px solid var(--border2); padding: 5px 10px; text-align: center; }
+        .fg-tabla th { background: var(--surface3); }
+        .fg-ej { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+        .fg-ej.ok { border-color: rgba(16,185,129,.5); }
+        .fg-ej.mal { border-color: rgba(239,68,68,.5); }
+        .fg-ej.parcial { border-color: rgba(245,158,11,.5); }
+        .fg-ej-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .fg-id { font-weight: 800; color: var(--cyan); }
+        .fg-niv { font-size: .68rem; border-radius: 20px; padding: 2px 9px; background: var(--surface3); color: var(--text-dim); }
+        .fg-niv.n3 { background: var(--accent-glow); color: #c4b5fd; }
+        .fg-est { margin-left: auto; font-size: .75rem; font-weight: 600; }
+        .fg-q { font-size: .95rem; line-height: 1.65; }
+        .fg-fig { display: block; max-width: 100%; margin: 12px auto; }
+        .fg-partes { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+        .fg-parte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .88rem; }
+        .fg-parte label { color: var(--text-dim); min-width: 0; }
+        .fg-parte input[type=text] { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 6px;
+                  padding: 6px 10px; width: 120px; font-size: .95rem; font-family: inherit; }
+        .fg-parte select { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 6px; padding: 6px 8px; font-family: inherit; font-size: .88rem; }
+        .fg-parte textarea { width: 100%; min-height: 70px; background: var(--surface2); border: 1px solid var(--border2); color: var(--text);
+                  border-radius: 6px; padding: 8px 10px; font-family: inherit; font-size: .9rem; resize: vertical; }
+        .fg-parte.txt { flex-direction: column; align-items: stretch; }
+        .fg-u { color: var(--text-muted); font-size: .82rem; }
+        .fg-mark { font-weight: 700; font-size: .85rem; }
+        .fg-mark.ok { color: var(--green); } .fg-mark.mal { color: var(--red); }
+        .fg-parte input.ok, .fg-parte select.ok { border-color: var(--green); }
+        .fg-parte input.mal, .fg-parte select.mal { border-color: var(--red); }
+        .fg-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .fg-btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-family: inherit; font-size: .85rem; font-weight: 600; }
+        .fg-btn:hover { background: var(--accent2); }
+        .fg-btn.sec { background: transparent; border: 1px solid var(--border2); color: var(--text-dim); }
+        .fg-btn.sec:hover { border-color: var(--accent); color: var(--text); }
+        .fg-btn.big { padding: 12px 22px; font-size: .95rem; }
+        .fg-sol { display: none; margin-top: 14px; background: var(--green-dim); border: 1px solid rgba(16,185,129,.3); border-radius: 8px; padding: 12px 14px; font-size: .88rem; line-height: 1.6; }
+        .fg-sol.show { display: block; }
+        .fg-sol b.t { color: #6ee7b7; }
+        .fg-self { margin-top: 10px; font-size: .85rem; color: var(--text-dim); }
+        .fg-self button { margin: 6px 6px 0 0; }
+        .fg-self button.sel { outline: 2px solid var(--cyan); }
+        .fg-send { margin: 18px 0 30px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; font-size: .88rem; }
+        .fg-send .st { margin-top: 8px; color: var(--text-dim); }
+        .fg-send .st.ok { color: var(--green); } .fg-send .st.fail { color: #fca5a5; }
+        .fe-bar { position: sticky; top: 56px; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 0;
+                  display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font-size: .88rem; }
+        .fe-bar .tm { font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; }
+        .fe-bar .tm.late { color: var(--yellow); }
+        .fe-bar .cnt { color: var(--text-dim); }
+        .fe-bar .fg-btn { margin-left: auto; }
+        .fe-h { margin: 22px 0 10px; color: var(--cyan); font-size: 1.05rem; }
+        .fe-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+        .fe-opt { text-align: left; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 8px;
+                  padding: 9px 12px; cursor: pointer; font-family: inherit; font-size: .9rem; display: flex; gap: 10px; align-items: flex-start; }
+        .fe-opt:hover:not(:disabled) { border-color: var(--accent); }
+        .fe-opt .l { font-weight: 800; color: var(--text-dim); min-width: 18px; }
+        .fe-opt.sel { border-color: var(--cyan); background: var(--cyan-dim); }
+        .fe-opt.sel .l { color: var(--cyan); }
+        .fe-opt.correct { border-color: var(--green); background: var(--green-dim); }
+        .fe-opt.wrong { border-color: var(--red); background: var(--red-dim); }
+        .fe-opt:disabled { cursor: default; }
+        .fe-res { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+        .fe-res .big { font-size: 1.6rem; font-weight: 800; }
+        .fe-res .eje { display: flex; gap: 10px; align-items: center; margin: 6px 0; font-size: .88rem; }
+        .fe-res .eje span:first-child { width: 190px; color: var(--text-dim); }
+        .fe-res .bar { flex: 1; height: 10px; background: var(--surface3); border-radius: 6px; overflow: hidden; }
+        .fe-res .bar i { display: block; height: 100%; background: var(--cyan); }
+        .fe-exp { margin-top: 10px; font-size: .85rem; color: var(--text-dim); border-top: 1px dashed var(--border2); padding-top: 8px; }
+        .fe-intro { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; font-size: .92rem; }
+        .fe-intro ul { padding-left: 20px; margin: 8px 0 14px; }
     </style>
 </head>
 <body>
@@ -553,6 +651,27 @@
         </div>
     </div>
 
+    <!-- ═══ FÍSICA — GUÍA GLOBAL ═════════════════════════════ -->
+    <div id="screen-fg" class="screen">
+        <div class="page-wrap">
+            <div class="breadcrumb">Menu &rsaquo; Física &rsaquo; <span>Guía Prueba Global</span></div>
+            <h1 class="page-title">Guía Global de <em style="color:#06b6d4;font-style:normal">Física</em></h1>
+            <p class="page-sub">Prueba global: viernes 11 de diciembre. Primero lee el repaso del tema, después responde cada ejercicio y aprieta <b>Revisar</b>.
+            Los números se escriben sin unidad (usa coma o punto para decimales). Las respuestas se guardan solas.</p>
+            <div class="fg-tabs" id="fg-tabs"></div>
+            <div id="fg-body"></div>
+        </div>
+    </div>
+
+    <!-- ═══ FÍSICA — ENSAYO PRUEBA GLOBAL ════════════════════ -->
+    <div id="screen-fe" class="screen">
+        <div class="page-wrap">
+            <div class="breadcrumb">Menu &rsaquo; Física &rsaquo; <span>Ensayo Prueba Global</span></div>
+            <h1 class="page-title">Ensayo Prueba Global · <em style="color:#06b6d4;font-style:normal">Física</em></h1>
+            <div id="fe-body"></div>
+        </div>
+    </div>
+
 </div>
 <script>
 // ════════════════════════════════════════════════════════════
@@ -565,7 +684,15 @@ const SUBJECTS = [
         topics: [
             {
                 id: 'celula', name: 'La Célula', active: true,
-                desc: '20 preguntas · Selección múltiple y V/F'
+                desc: '24 preguntas · Selección múltiple y V/F'
+            },
+            {
+                id: 'organelos', name: 'Organelos y Tejidos', active: true,
+                desc: '18 preguntas · Lección 2'
+            },
+            {
+                id: 'transporte', name: 'Transporte Celular', active: true,
+                desc: '16 preguntas · Lección 3'
             },
             { id: 'genetica',   name: 'Genética y Herencia',  active: false, desc: 'Próximamente' },
             { id: 'ecosistema', name: 'Ecosistemas',           active: false, desc: 'Próximamente' },
@@ -574,7 +701,16 @@ const SUBJECTS = [
     },
     { id: 'math', name: 'Matemática', color: '#f59e0b', active: false },
     { id: 'lang', name: 'Lenguaje',   color: '#ec4899', active: false },
-    { id: 'phys', name: 'Física',     color: '#06b6d4', active: false },
+    {
+        id: 'phys', name: 'Física', color: '#06b6d4', active: true,
+        grade: '8° Básico',
+        topics: [
+            { id: 'guia-global',   name: 'Guía Prueba Global',   active: true, screen: 'openFisicaGuia',
+              desc: '64 ejercicios en 6 temas · calor, temperatura y electricidad · global vie 11 dic' },
+            { id: 'ensayo-global', name: 'Ensayo Prueba Global', active: true, screen: 'openFisicaEnsayo',
+              desc: '28 alternativas + 5 de desarrollo · 90 min · el resultado le llega al papá' },
+        ]
+    },
     { id: 'chem', name: 'Química',    color: '#8b5cf6', active: false },
     { id: 'hist', name: 'Historia',   color: '#f97316', active: false },
     { id: 'eng',  name: 'Inglés',     color: '#3b82f6', active: false },
@@ -783,6 +919,291 @@ const CELULA_BANK = [
 ];
 
 // ════════════════════════════════════════════════════════════
+//  BANCO DE PREGUNTAS — ORGANELOS Y TEJIDOS (8° básico Chile)
+// ════════════════════════════════════════════════════════════
+const ORGANELOS_BANK = [
+    // ── Selección múltiple ──────────────────────────────────
+    {
+        type: 'mc',
+        q: '¿Cuál es la función principal de las mitocondrias?',
+        opts: ['Realizar la fotosíntesis', 'Producir energía (ATP) mediante la respiración celular', 'Sintetizar proteínas a partir del ADN', 'Digerir sustancias tóxicas del citoplasma'],
+        ans: 1,
+        exp: 'Las mitocondrias son la «central eléctrica» de la célula: transforman los nutrientes en energía en forma de ATP mediante la respiración celular.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál es la función del aparato de Golgi?',
+        opts: ['Producir energía para la célula', 'Sintetizar ADN y ARN en el núcleo', 'Recibir, modificar, empaquetar y distribuir proteínas hacia su destino', 'Realizar la fotosíntesis en presencia de luz'],
+        ans: 2,
+        exp: 'El aparato de Golgi recibe proteínas del retículo endoplasmático, las modifica, las clasifica y las empaqueta en vesículas para enviarlas a su destino dentro o fuera de la célula.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué estructura del citoplasma le da forma y resistencia a la célula y organiza sus estructuras internas?',
+        opts: ['Membrana plasmática', 'Citoesqueleto', 'Pared celular', 'Aparato de Golgi'],
+        ans: 1,
+        exp: 'El citoesqueleto es una red de filamentos proteicos que le da forma y resistencia mecánica a la célula, además de organizar sus estructuras internas y coordinar el movimiento de los organelos.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál es la función del retículo endoplasmático rugoso (RER)?',
+        opts: ['Sintetizar lípidos y descomponer sustancias tóxicas', 'Almacenar las proteínas sintetizadas por los ribosomas adosados', 'Realizar la fotosíntesis', 'Digerir organelos dañados mediante enzimas'],
+        ans: 1,
+        exp: 'El RER tiene ribosomas adosados en sus paredes y almacena las proteínas que esos ribosomas sintetizan, para luego enviarlas al aparato de Golgi.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué propone la teoría endosimbiótica de Lynn Margulis?',
+        opts: [
+            'Que las células evolucionaron compitiendo entre sí por los recursos',
+            'Que mitocondrias y cloroplastos descienden de procariotas que vivieron independientemente y fueron «engullidos» por una célula mayor',
+            'Que los organelos se forman espontáneamente en el citoplasma sin origen bacteriano',
+            'Que todas las células provienen de una sola célula ancestral por división continua'
+        ],
+        ans: 1,
+        exp: 'Margulis propuso que células primitivas «engulleron» procariotas sin digerirlos, estableciendo una relación de simbiosis. Con el tiempo, esos procariotas se convirtieron en mitocondrias y cloroplastos.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuáles son los cuatro tejidos fundamentales del cuerpo humano?',
+        opts: [
+            'Dérmico, vascular, fundamental y óseo',
+            'Óseo, cartilaginoso, adiposo y sanguíneo',
+            'Epitelial, muscular, nervioso y conectivo',
+            'Xilema, floema, parénquima y colénquima'
+        ],
+        ans: 2,
+        exp: 'Los cuatro tejidos fundamentales del cuerpo humano son: epitelial (revestimiento), muscular (movimiento), nervioso (transmisión de señales) y conectivo (soporte, unión y defensa).'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué organelo descompone sustancias tóxicas derivadas de los procesos químicos de la célula?',
+        opts: ['Lisosoma', 'Peroxisoma', 'Ribosoma', 'Vacuola central'],
+        ans: 1,
+        exp: 'Los peroxisomas poseen enzimas que descomponen sustancias tóxicas generadas en distintos procesos metabólicos. Los lisosomas, en cambio, digieren materiales externos y organelos dañados.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál es la principal evidencia que apoya la teoría endosimbiótica?',
+        opts: [
+            'Las mitocondrias y los cloroplastos poseen su propio ADN y se reproducen por fisión binaria',
+            'Las células eucariontes son siempre más grandes que las procariontes',
+            'Los ribosomas están presentes en todos los tipos de células conocidos',
+            'El núcleo controla todas las funciones celulares desde su interior'
+        ],
+        ans: 0,
+        exp: 'Mitocondrias y cloroplastos tienen ADN circular propio (similar al de las bacterias), elaboran sus propias proteínas y se reproducen por fisión binaria, igual que los procariotas.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué son las células madre?',
+        opts: [
+            'Células muy antiguas que ya no tienen capacidad de dividirse',
+            'Células sin núcleo especializadas en producir energía',
+            'Células indiferenciadas que pueden transformarse en distintos tipos celulares bajo ciertos estímulos',
+            'Células exclusivas de organismos unicelulares como las bacterias'
+        ],
+        ans: 2,
+        exp: 'Las células madre son células indiferenciadas que permanecen en tejidos adultos y pueden diferenciarse en distintos tipos celulares. Son la base de la medicina regenerativa.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál de los siguientes organelos es exclusivo de las células animales?',
+        opts: ['Cloroplasto', 'Ribosoma', 'Mitocondria', 'Centriolos'],
+        ans: 3,
+        exp: 'Los centriolos son estructuras cilíndricas que organizan la división celular. Solo están presentes en células animales; las células vegetales carecen de ellos.'
+    },
+
+    // ── Verdadero / Falso ───────────────────────────────────
+    {
+        type: 'tf',
+        q: 'El retículo endoplasmático liso (REL) tiene ribosomas adosados y se encarga de almacenar proteínas.',
+        ans: false,
+        exp: 'Es el retículo endoplasmático RUGOSO (RER) el que tiene ribosomas adosados. El REL carece de ribosomas y se encarga de sintetizar lípidos y descomponer sustancias tóxicas.'
+    },
+    {
+        type: 'tf',
+        q: 'Que las mitocondrias y los cloroplastos posean su propio ADN y se reproduzcan por fisión binaria es una de las evidencias de la teoría endosimbiótica.',
+        ans: true,
+        exp: 'Correcto. La presencia de ADN propio circular, la síntesis de proteínas propias y la reproducción por fisión binaria son evidencias clave de que estos organelos descienden de procariotas.'
+    },
+    {
+        type: 'tf',
+        q: 'Los cuatro tejidos animales fundamentales son: epitelial, muscular, nervioso y conectivo.',
+        ans: true,
+        exp: 'Correcto. El tejido epitelial reviste superficies; el muscular permite el movimiento; el nervioso transmite impulsos; y el conectivo da soporte, une estructuras y defiende el organismo.'
+    },
+    {
+        type: 'tf',
+        q: 'En las plantas vasculares, el xilema y el floema forman parte del tejido dérmico.',
+        ans: false,
+        exp: 'El xilema y el floema forman parte del tejido VASCULAR, no del dérmico. El tejido dérmico cubre la superficie de la planta; el vascular transporta materiales (agua y minerales por el xilema; carbohidratos por el floema).'
+    },
+    {
+        type: 'tf',
+        q: 'La gran vacuola central es característica de las células vegetales y cumple funciones de almacenamiento de agua y nutrientes.',
+        ans: true,
+        exp: 'Correcto. La gran vacuola central almacena agua, nutrientes y otros materiales. Cuando se llena de agua, genera presión de turgencia que le da rigidez a la planta.'
+    },
+    {
+        type: 'tf',
+        q: 'La especialización celular en organismos pluricelulares ocurre únicamente durante la vida adulta del organismo.',
+        ans: false,
+        exp: 'La especialización celular comienza poco después de la fecundación y continúa durante todo el desarrollo. En humanos da lugar a cerca de 200 tipos celulares distintos.'
+    },
+    {
+        type: 'tf',
+        q: 'El nucléolo es una estructura dentro del núcleo celular donde se forman y ensamblan los ribosomas.',
+        ans: true,
+        exp: 'Correcto. El nucléolo es una región dentro del núcleo donde se producen los ribosomas. Luego estos pasan al citoplasma para realizar la síntesis de proteínas.'
+    },
+    {
+        type: 'tf',
+        q: 'La pared celular de las plantas está compuesta de celulosa, mientras que la de los hongos tiene una composición química diferente.',
+        ans: true,
+        exp: 'Correcto. En plantas y algas la pared celular se compone de celulosa. Los hongos también tienen pared celular, pero está formada principalmente por quitina, no por celulosa.'
+    },
+];
+
+// ════════════════════════════════════════════════════════════
+//  BANCO DE PREGUNTAS — TRANSPORTE CELULAR (8° básico Chile)
+// ════════════════════════════════════════════════════════════
+const TRANSPORTE_BANK = [
+    // ── Selección múltiple ──────────────────────────────────
+    {
+        type: 'mc',
+        q: 'Según el modelo mosaico fluido, ¿cómo está formada la membrana plasmática?',
+        opts: [
+            'Una sola capa de proteínas que controla el paso de sustancias',
+            'Una bicapa de fosfolípidos con proteínas insertadas que flotan en ella',
+            'Capas de carbohidratos y lípidos en proporciones iguales',
+            'Colesterol y glucosa organizados en una capa rígida'
+        ],
+        ans: 1,
+        exp: 'El modelo mosaico fluido (Singer y Nicolson, 1972) describe la membrana como una bicapa de fosfolípidos en la que proteínas «flotan» como piezas de un mosaico, dándole una estructura dinámica y fluida.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cómo se desplazan las sustancias en el transporte pasivo?',
+        opts: [
+            'En contra del gradiente de concentración, con gasto de energía',
+            'A favor del gradiente de concentración, sin gasto de energía',
+            'A favor del gradiente de concentración, con gasto de energía',
+            'En contra del gradiente de concentración, sin gasto de energía'
+        ],
+        ans: 1,
+        exp: 'El transporte pasivo mueve sustancias desde donde están más concentradas hacia donde están menos concentradas (a favor del gradiente), sin necesitar energía (ATP).'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué tipo de transporte utiliza proteínas transportadoras pero NO gasta energía?',
+        opts: ['Difusión simple', 'Transporte activo', 'Difusión facilitada', 'Endocitosis'],
+        ans: 2,
+        exp: 'La difusión facilitada usa proteínas transportadoras para mover sustancias que no pueden cruzar directamente la bicapa lipídica (como la glucosa), pero ocurre a favor del gradiente, sin gastar ATP.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué le ocurre a una célula animal sumergida en una solución hipotónica?',
+        opts: [
+            'La célula pierde agua y se encoge',
+            'La célula no experimenta cambios apreciables',
+            'La célula gana agua, se hincha y puede romperse (lisarse)',
+            'La célula realiza plasmólisis y su membrana se separa de la pared'
+        ],
+        ans: 2,
+        exp: 'En solución hipotónica hay más agua fuera que dentro. El agua entra a la célula por ósmosis haciéndola hincharse. Si entra demasiada agua, puede lisarse. La plasmólisis solo ocurre en células vegetales en ambiente hipertónico.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué es la turgencia en células vegetales?',
+        opts: [
+            'La separación de la membrana plasmática de la pared celular por pérdida de agua',
+            'La presión que ejerce el agua contra la pared celular cuando la vacuola está llena',
+            'La síntesis de lípidos en condiciones de poca disponibilidad de agua',
+            'El transporte activo de agua hacia el exterior de la célula'
+        ],
+        ans: 1,
+        exp: 'La turgencia ocurre cuando en un ambiente hipotónico el agua entra a la vacuola y la membrana plasmática ejerce presión contra la pared celular. Esta presión le da rigidez y soporte a las partes no leñosas de las plantas.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cómo se denomina el proceso por el que la célula expulsa materiales grandes al exterior mediante vesículas?',
+        opts: ['Endocitosis', 'Fagocitosis', 'Difusión facilitada', 'Exocitosis'],
+        ans: 3,
+        exp: 'En la exocitosis, los materiales son empaquetados en vesículas que se fusionan con la membrana plasmática y expulsan su contenido al exterior. Así se liberan hormonas, enzimas digestivas y anticuerpos, entre otros.'
+    },
+    {
+        type: 'mc',
+        q: '¿Cuál de las siguientes afirmaciones sobre la membrana plasmática es correcta?',
+        opts: [
+            'La membrana permite el paso libre de cualquier sustancia',
+            'La membrana es completamente rígida e impermeable a todas las sustancias',
+            'La membrana tiene permeabilidad selectiva: controla qué entra y qué sale según las propiedades de cada sustancia',
+            'La membrana solo está formada por proteínas transportadoras'
+        ],
+        ans: 2,
+        exp: 'La permeabilidad selectiva de la membrana plasmática le permite controlar el paso de sustancias según su tamaño, carga eléctrica y naturaleza química, manteniendo las condiciones internas de la célula.'
+    },
+    {
+        type: 'mc',
+        q: '¿Qué parte de los fosfolípidos queda orientada hacia el interior de la bicapa, alejada del agua?',
+        opts: ['La cabeza hidrófila', 'Las colas hidrófobas', 'Las proteínas periféricas', 'El glucocáliz'],
+        ans: 1,
+        exp: 'Los fosfolípidos son anfipáticos: cabeza hidrófila (compatible con el agua, hacia afuera) y colas hidrófobas (que repelen el agua, hacia adentro). Esta orientación forma la bicapa y da estabilidad a la membrana.'
+    },
+
+    // ── Verdadero / Falso ───────────────────────────────────
+    {
+        type: 'tf',
+        q: 'La difusión facilitada requiere gasto de energía (ATP) para transportar sustancias a través de la membrana plasmática.',
+        ans: false,
+        exp: 'La difusión facilitada es transporte PASIVO: usa proteínas transportadoras, pero el movimiento ocurre a favor del gradiente de concentración y no requiere ATP.'
+    },
+    {
+        type: 'tf',
+        q: 'En un ambiente hipertónico, el agua sale de la célula hacia el exterior por ósmosis.',
+        ans: true,
+        exp: 'Correcto. En ambiente hipertónico hay más solutos afuera que adentro, por lo que la concentración de agua es menor afuera. El agua sale de la célula por ósmosis hacia donde hay menos agua.'
+    },
+    {
+        type: 'tf',
+        q: 'La plasmólisis en células vegetales ocurre cuando están en un ambiente hipotónico y su vacuola se llena de agua.',
+        ans: false,
+        exp: 'La plasmólisis ocurre en ambiente HIPERTÓNICO: el agua sale de la vacuola y la membrana plasmática se aleja de la pared celular. En ambiente hipotónico, la célula vegetal gana agua y aumenta su turgencia.'
+    },
+    {
+        type: 'tf',
+        q: 'La bomba de sodio-potasio es un ejemplo de transporte activo porque transporta iones en contra de su gradiente de concentración gastando ATP.',
+        ans: true,
+        exp: 'Correcto. La bomba sodio-potasio mueve sodio hacia el exterior y potasio hacia el interior de la célula, ambos en contra de su gradiente. Por eso requiere ATP para funcionar.'
+    },
+    {
+        type: 'tf',
+        q: 'Los carbohidratos del glucocáliz se ubican en la cara interna de la membrana plasmática, mirando hacia el citoplasma.',
+        ans: false,
+        exp: 'El glucocáliz se ubica en la cara EXTERNA de la membrana. Su función es permitir el reconocimiento entre distintos tipos celulares.'
+    },
+    {
+        type: 'tf',
+        q: 'La fagocitosis es un tipo de endocitosis mediante el cual células del sistema inmune «ingieren» y destruyen bacterias y otras partículas sólidas.',
+        ans: true,
+        exp: 'Correcto. Los glóbulos blancos (fagocitos) envuelven bacterias u otras partículas en una vesícula que luego se fusiona con lisosomas para digerir el material.'
+    },
+    {
+        type: 'tf',
+        q: 'La glucosa puede atravesar la membrana plasmática por difusión simple, sin necesidad de proteínas transportadoras.',
+        ans: false,
+        exp: 'La glucosa es una molécula grande y polar que no puede cruzar directamente la bicapa lipídica. Necesita proteínas transportadoras y usa la difusión facilitada (transporte pasivo con proteínas).'
+    },
+    {
+        type: 'tf',
+        q: 'La velocidad de difusión de una sustancia puede verse afectada por la temperatura, la concentración y la viscosidad del medio.',
+        ans: true,
+        exp: 'Correcto. A mayor temperatura, las partículas se mueven más rápido. A mayor diferencia de concentración, más rápida la difusión. En medios más viscosos (como la gelatina), la difusión es más lenta.'
+    },
+];
+
+// ════════════════════════════════════════════════════════════
 //  ESTADO
 // ════════════════════════════════════════════════════════════
 let currentSubject  = null;
@@ -867,10 +1288,14 @@ function openSubject(id) {
 //  INICIO DEL QUIZ
 // ════════════════════════════════════════════════════════════
 const TOPIC_BANKS = {
-    'bio/celula': CELULA_BANK,
+    'bio/celula':     CELULA_BANK,
+    'bio/organelos':  ORGANELOS_BANK,
+    'bio/transporte': TRANSPORTE_BANK,
 };
 
 function openTopic(subjectId, topicId) {
+    const tt = (SUBJECTS.find(x => x.id === subjectId).topics || []).find(x => x.id === topicId);
+    if (tt && tt.screen) { window[tt.screen](); return; }
     const key  = `${subjectId}/${topicId}`;
     const bank = TOPIC_BANKS[key];
     if (!bank) return;
@@ -1054,10 +1479,810 @@ function showResults() {
 
 document.getElementById('btn-retry').addEventListener('click', startQuiz);
 
+
+// ════════════════════════════════════════════════════════════
+//  FÍSICA — GUÍA Y ENSAYO PRUEBA GLOBAL (fg- / fe-)
+//  Prueba global de Física de Santiago: viernes 11-dic-2026.
+//  Temario: calor y temperatura, escalas termométricas, transferencias de
+//  energía, métodos de electrización, fuerza y campo eléctrico, circuitos.
+//  Misma guía que el PDF "Guia_Global_Fisica_Santiago.pdf" (vault, carpeta
+//  FAMILIA/López Rosso/Santiago/COLEGIO/8VO BÁSICO/Física), pero para responder
+//  en el computador: los números se corrigen solos, las explicaciones se
+//  comparan con la pauta y Santiago se autoevalúa.
+//  Avance y ensayo se mandan al papá con POST /api/app/santi/resultado
+//  (la plataforma avisa por Telegram). Estado: localStorage + /api/app/santi.
+// ════════════════════════════════════════════════════════════
+const N = (label, ans, u = '', tol = null) => ({ t: 'num', label, ans, u, tol });
+const O = (label, opts, ans) => ({ t: 'opt', label, opts, ans });
+const T = (label = 'Tu explicación') => ({ t: 'txt', label });
+
+// ── Figuras (SVG, tema oscuro) ──────────────────────────────
+const FG_SVG_STYLE = 'font-family:Segoe UI,system-ui,sans-serif;font-size:11px';
+function svgCircuito({ bat, e1, e2, e3, tipo = 'R' }) {
+    const el = (x1, x2, y, lab, below) => {
+        const cx = (x1 + x2) / 2;
+        const body = tipo === 'R'
+            ? `<line x1="${x1}" y1="${y}" x2="${cx - 28}" y2="${y}"/><rect x="${cx - 28}" y="${y - 8}" width="56" height="16" fill="#181828"/><line x1="${cx + 28}" y1="${y}" x2="${x2}" y2="${y}"/>`
+            : `<line x1="${x1}" y1="${y}" x2="${cx - 13}" y2="${y}"/><circle cx="${cx}" cy="${y}" r="13" fill="#181828"/><line x1="${cx - 9}" y1="${y - 9}" x2="${cx + 9}" y2="${y + 9}"/><line x1="${cx - 9}" y1="${y + 9}" x2="${cx + 9}" y2="${y - 9}"/><line x1="${cx + 13}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+        return body + `<text x="${cx}" y="${below ? y + 30 : y - 16}" text-anchor="middle" stroke="none" fill="#e2e8f0">${lab}</text>`;
+    };
+    return `<svg class="fg-fig" viewBox="0 0 360 200" width="360" style="${FG_SVG_STYLE}"><g stroke="#cbd5e1" stroke-width="2" fill="none">
+      <line x1="30" y1="70" x2="30" y2="112"/><line x1="16" y1="112" x2="44" y2="112"/><line x1="23" y1="122" x2="37" y2="122" stroke-width="4"/><line x1="30" y1="122" x2="30" y2="180"/>
+      ${el(30, 160, 70, e1, false)}
+      <line x1="160" y1="70" x2="185" y2="70"/><line x1="185" y1="40" x2="185" y2="100"/>
+      ${el(185, 315, 40, e2, false)}${el(185, 315, 100, e3, true)}
+      <line x1="315" y1="40" x2="315" y2="100"/><line x1="315" y1="70" x2="340" y2="70"/><line x1="340" y1="70" x2="340" y2="180"/><line x1="340" y1="180" x2="30" y2="180"/>
+      <text x="52" y="122" stroke="none" fill="#e2e8f0">${bat}</text></g></svg>`;
+}
+const FIG_CURVA = (() => {
+    const X = q => 46 + q * 19.5, Y = t => 200 - (t + 40) * 1.15;
+    const pts = [[0, -30], [2, 20], [6, 20], [9, 80], [15, 80], [16.5, 110]];
+    let g = '';
+    [0, 2, 4, 6, 8, 9, 10, 12, 14, 15, 16.5].forEach(q => { g += `<line x1="${X(q)}" y1="${Y(-40)}" x2="${X(q)}" y2="${Y(120)}" stroke="#232338"/><text x="${X(q)}" y="${Y(-40) + 14}" text-anchor="middle" fill="#94a3b8">${String(q).replace('.', ',')}</text>`; });
+    [-30, 0, 20, 40, 60, 80, 110].forEach(t => { g += `<line x1="${X(0)}" y1="${Y(t)}" x2="${X(17)}" y2="${Y(t)}" stroke="#232338"/><text x="${X(0) - 6}" y="${Y(t) + 4}" text-anchor="end" fill="#94a3b8">${t}</text>`; });
+    return `<svg class="fg-fig" viewBox="0 0 400 235" width="420" style="${FG_SVG_STYLE}">${g}
+      <line x1="${X(0)}" y1="${Y(-40)}" x2="${X(17)}" y2="${Y(-40)}" stroke="#94a3b8"/><line x1="${X(0)}" y1="${Y(-40)}" x2="${X(0)}" y2="${Y(120)}" stroke="#94a3b8"/>
+      <polyline points="${pts.map(([q, t]) => X(q) + ',' + Y(t)).join(' ')}" fill="none" stroke="#f97316" stroke-width="3"/>
+      ${pts.map(([q, t]) => `<circle cx="${X(q)}" cy="${Y(t)}" r="3.5" fill="#f97316"/>`).join('')}
+      <text x="${X(8.5)}" y="232" text-anchor="middle" fill="#e2e8f0">Calor recibido (kcal)</text>
+      <text x="12" y="${Y(40)}" fill="#e2e8f0" transform="rotate(-90 12 ${Y(40)})" text-anchor="middle">T (°C)</text></svg>`;
+})();
+
+// ── Secciones de la guía ────────────────────────────────────
+const FG_SECCIONES = [
+{
+    id: 's1', nombre: 'Temperatura y escalas', corto: '1 · Escalas',
+    repaso: `
+<h4>Temperatura, calor y energía interna</h4>
+<ul>
+<li><b>Temperatura:</b> mide la energía cinética <i>promedio</i> de las partículas. Una gota y una olla de agua hirviendo están ambas a 100 °C.</li>
+<li><b>Energía interna:</b> la energía <i>total</i> de todas las partículas; depende de cuánta materia hay.</li>
+<li><b>Calor:</b> energía <i>en tránsito</i>, que pasa del cuerpo de <b>mayor temperatura</b> al de <b>menor temperatura</b>. 1 cal = 4,18 J.</li>
+<li><b>Equilibrio térmico:</b> cuando quedan a la misma temperatura, el calor deja de fluir.</li>
+</ul>
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+"Este cuerpo tiene mucho calor" está mal dicho (tiene energía interna). El calor va del de más <b>temperatura</b> al de menos, no del de más energía (un iceberg tiene más energía interna que una taza de té, pero el calor va de la taza al hielo). El "frío" no viaja: lo que sale es calor. En equilibrio térmico los cuerpos tienen igual <b>temperatura</b>, no "igual calor". Un chaleco no da calor: es un aislante.</div>
+<h4>Escalas</h4>
+<table class="fg-tabla"><tr><th></th><th>°C</th><th>K</th><th>°F</th></tr>
+<tr><td>Ebullición del agua</td><td>100</td><td>373</td><td>212</td></tr>
+<tr><td>Fusión del hielo</td><td>0</td><td>273</td><td>32</td></tr>
+<tr><td>Cero absoluto</td><td>−273</td><td>0</td><td>−460</td></tr>
+<tr><td>Divisiones</td><td>100</td><td>100</td><td>180</td></tr></table>
+<div class="fg-formula">T<sub>K</sub> = T<sub>C</sub> + 273 &nbsp;&nbsp;·&nbsp;&nbsp; T<sub>F</sub> = 1,8·T<sub>C</sub> + 32 &nbsp;&nbsp;·&nbsp;&nbsp; T<sub>C</sub> = (T<sub>F</sub> − 32) / 1,8<br>
+<b>Fórmula general</b> (sirve para escalas inventadas): (T<sub>X</sub> − fusión<sub>X</sub>) / (ebullición<sub>X</sub> − fusión<sub>X</sub>) = T<sub>C</sub> / 100<br>
+<b>Variaciones:</b> ΔT<sub>K</sub> = ΔT<sub>C</sub> &nbsp;·&nbsp; ΔT<sub>F</sub> = 1,8·ΔT<sub>C</sub> (sin sumar 273 ni 32)</div>
+<ul><li>Kelvin es la escala absoluta: no hay negativos y no se dice "grados" (300 K).</li>
+<li>En la Antártica se usa termómetro de alcohol (se congela a −114 °C); el mercurio se congela a −39 °C.</li></ul>
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+Si la temperatura <b>sube</b> 20 °C, sube 20 K (no 293) y 36 °F (no 68). −40 °C = −40 °F. Un grado Fahrenheit es más chico que uno Celsius.</div>
+<h4>Ejemplo: escala inventada</h4>
+Escala X: hielo a 20 °X, agua hierve a 220 °X. (T<sub>X</sub> − 20)/200 = T<sub>C</sub>/100 → T<sub>X</sub> = 2·T<sub>C</sub> + 20. A 37 °C: 94 °X. Coinciden cuando T = 2T + 20 → T = −20.`,
+    ej: [
+        { id: 'A1', n: 1, t: 'Conversiones', q: 'Convierte:', partes: [N('(a) 25 °C a kelvin', 298, 'K'), N('(a) 25 °C a Fahrenheit', 77, '°F'), N('(b) 350 K a Celsius', 77, '°C'), N('(c) 98,6 °F a Celsius', 37, '°C'), N('(d) −10 °C a Fahrenheit', 14, '°F')],
+          sol: '(a) 25 + 273 = 298 K; 1,8·25 + 32 = 77 °F. (b) 350 − 273 = 77 °C. (c) (98,6 − 32)/1,8 = 37 °C. (d) 1,8·(−10) + 32 = 14 °F.' },
+        { id: 'A2', n: 1, t: 'Gota vs olla', q: 'Explica con el modelo de partículas por qué una gota y una olla de agua hirviendo tienen la misma temperatura pero distinta energía interna.', partes: [T()],
+          sol: 'La temperatura depende de la energía cinética <b>promedio</b>, que es igual en ambas (las partículas se mueven igual de rápido). La energía interna es la <b>suma</b> de la energía de todas las partículas: la olla tiene muchísimas más partículas, así que tiene más energía interna.' },
+        { id: 'A3', n: 2, t: 'Variación en K y °F', q: 'En un día la temperatura sube de 8 °C a 30 °C. ¿Cuánto subió en kelvin? ¿Y en grados Fahrenheit?', partes: [N('Subió en kelvin', 22, 'K'), N('Subió en Fahrenheit', 39.6, '°F')],
+          sol: 'ΔT = 22 °C = <b>22 K</b>, y 1,8·22 = <b>39,6 °F</b>. No se suma 273 ni 32 porque es una variación.' },
+        { id: 'A4', n: 2, t: 'Corregir "el frío pasa"', q: 'Una persona dice: "al tocar el hielo, el frío del hielo pasa a mi mano". Corrige la frase usando la palabra <b>calor</b>.', partes: [T('Frase corregida')],
+          sol: '"Al tocar el hielo, el <b>calor de mi mano pasa al hielo</b>." Mi mano se enfría porque pierde energía; el frío no viaja.' },
+        { id: 'A5', n: 2, t: 'Clavo y madera en el horno', q: 'Se meten un clavo de hierro y un trozo de madera en un horno a 150 °C durante una hora. ¿Cuál queda a mayor temperatura?', partes: [O('¿Cuál queda a mayor temperatura?', ['El clavo', 'La madera', 'Quedan a la misma temperatura'], 2), T('Justifica')],
+          sol: 'Quedan <b>a la misma temperatura</b>, 150 °C: después de una hora están en equilibrio térmico con el horno. El clavo quema más al tocarlo porque conduce mejor el calor, no porque esté más caliente.' },
+        { id: 'A6', n: 2, t: 'Mercurio en la Antártica', q: '¿Por qué en la Antártica no se usan termómetros de mercurio?', partes: [T()],
+          sol: 'Porque el mercurio se congela a −39 °C y en la Antártica hace más frío; el alcohol se congela recién a −114 °C.' },
+        { id: 'A7', n: 2, t: 'Escala Z', q: 'La escala Z marca 10 °Z en la fusión del hielo y 160 °Z en la ebullición del agua. Encuentra la fórmula T<sub>Z</sub> = ___·T<sub>C</sub> + 10 y convierte 40 °C a °Z.', partes: [N('El número que multiplica a T<sub>C</sub>', 1.5), N('40 °C en °Z', 70, '°Z')],
+          sol: '(T<sub>Z</sub> − 10)/150 = T<sub>C</sub>/100 → T<sub>Z</sub> = <b>1,5</b>·T<sub>C</sub> + 10. Con 40 °C: 60 + 10 = <b>70 °Z</b>.' },
+        { id: 'A8', n: 3, t: 'Fahrenheit = doble de Celsius', q: '¿A qué temperatura en °C un termómetro Fahrenheit marca exactamente el <b>doble</b> que uno Celsius?', partes: [N('Temperatura', 160, '°C')],
+          sol: '1,8·T<sub>C</sub> + 32 = 2·T<sub>C</sub> → 32 = 0,2·T<sub>C</sub> → <b>T<sub>C</sub> = 160 °C</b> (el Fahrenheit marca 320 °F).' },
+        { id: 'A9', n: 3, t: 'Escala W y kelvin', q: 'En la escala W el hielo se funde a −30 °W y el agua hierve a 120 °W. ¿Cuántos °W corresponden a 300 K?', partes: [N('300 K en °W', 10.5, '°W')],
+          sol: '300 K = 27 °C. (T<sub>W</sub> + 30)/150 = 27/100 → T<sub>W</sub> + 30 = 40,5 → <b>T<sub>W</sub> = 10,5 °W</b>.' },
+        { id: 'A10', n: 3, t: 'Termómetro mal calibrado', q: 'Un termómetro mal calibrado marca 4° en hielo fundente y 96° en agua hirviendo. Si marca 50°, ¿cuál es la temperatura real en °C?', partes: [N('Temperatura real', 50, '°C')],
+          sol: 'Hay 96 − 4 = 92 divisiones entre los puntos fijos. (50 − 4)/92 = 46/92 = 0,5 → la mitad del camino: <b>50 °C</b>. (Coincide de casualidad: si marcara 27, sería 23/92 = 25 °C.)' },
+    ]
+},
+{
+    id: 's2', nombre: 'Calor y cambios de estado', corto: '2 · Calor',
+    repaso: `
+<div class="fg-formula"><b>Calor sensible:</b> Q = m · c · ΔT &nbsp;&nbsp; (ΔT = T<sub>final</sub> − T<sub>inicial</sub>)<br>
+m en gramos · c en cal/(g·°C) · Q &gt; 0 recibe calor · Q &lt; 0 cede calor</div>
+<b>Calor específico (c):</b> cuánto calor necesita 1 g para subir 1 °C. c grande (agua): cuesta calentar y cuesta enfriar. c chico (metales, arena): se calienta y enfría rápido.
+<table class="fg-tabla"><tr><th>Sustancia</th><th>c</th><th>Sustancia</th><th>c</th></tr>
+<tr><td>Agua líquida</td><td>1</td><td>Aluminio</td><td>0,22</td></tr>
+<tr><td>Hielo</td><td>0,5</td><td>Hierro</td><td>0,11</td></tr>
+<tr><td>Vapor de agua</td><td>0,5</td><td>Cobre</td><td>0,09</td></tr>
+<tr><td>Aceite</td><td>0,5</td><td>Plomo</td><td>0,03</td></tr></table>
+<div class="fg-formula"><b>Mezclas:</b> calor que cede el caliente = calor que recibe el frío<br>
+m<sub>1</sub>·c<sub>1</sub>·(T<sub>1</sub> − T<sub>e</sub>) = m<sub>2</sub>·c<sub>2</sub>·(T<sub>e</sub> − T<sub>2</sub>)<br>
+Si son la misma sustancia: T<sub>e</sub> = (m<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>T<sub>2</sub>) / (m<sub>1</sub> + m<sub>2</sub>)</div>
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+T<sub>e</sub> siempre queda <b>entre</b> las dos temperaturas, más cerca del que tiene más m·c. 1 L a 20 °C + 1 L a 80 °C = 50 °C, no 100 °C. Con el mismo calor, el metal sube mucho más que el agua. Si c está en cal/(g·°C), la masa va en gramos.</div>
+<h4>Ejemplo: metal caliente en agua</h4>
+100 g de cobre a 200 °C en 200 g de agua a 20 °C: 100·0,09·(200 − T<sub>e</sub>) = 200·1·(T<sub>e</sub> − 20) → 1800 − 9T<sub>e</sub> = 200T<sub>e</sub> − 4000 → 5800 = 209T<sub>e</sub> → <b>T<sub>e</sub> ≈ 27,8 °C</b>. Tiene sentido: muy cerca de 20 porque el agua tiene mucho más m·c (200 contra 9).
+<h4>Cambios de estado y calor latente</h4>
+Mientras una sustancia cambia de estado recibe (o cede) calor <b>sin cambiar su temperatura</b>: la energía se usa en separar las partículas. Por eso la curva de calentamiento tiene tramos horizontales.
+<div class="fg-formula">Q = m · L &nbsp;&nbsp; Agua: fusión L<sub>f</sub> = 80 cal/g · vaporización L<sub>v</sub> = 540 cal/g<br>
+De hielo a agua: se <b>suman los tramos</b> (inclinados con m·c·ΔT, horizontales con m·L).</div>
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+En el tramo horizontal sí recibe calor; lo que no cambia es la temperatura. El agua hirviendo a fuego fuerte sigue a 100 °C. El hielo tiene c = 0,5, no 1.</div>
+<h4>Ejemplo: de hielo a agua tibia</h4>
+100 g de hielo a −20 °C hasta agua a 30 °C: 100·0,5·20 = 1000 cal + 100·80 = 8000 cal + 100·1·30 = 3000 cal = <b>12 000 cal</b>.`,
+    ej: [
+        { id: 'A11', n: 1, t: 'Calentar agua', q: '¿Cuánto calor necesitan 200 g de agua para pasar de 20 °C a 70 °C? Da el resultado en cal y en J.', partes: [N('Q en calorías', 10000, 'cal'), N('Q en joule', 41800, 'J')],
+          sol: 'Q = 200·1·50 = <b>10 000 cal</b> = 10 000·4,18 = <b>41 800 J</b>.' },
+        { id: 'A12', n: 1, t: 'Mezcla de agua', q: 'Se mezclan 300 g de agua a 80 °C con 200 g de agua a 20 °C. ¿Temperatura final?', partes: [N('T final', 56, '°C')],
+          sol: 'T<sub>e</sub> = (300·80 + 200·20)/500 = 28 000/500 = <b>56 °C</b>. Más cerca de 80 porque hay más agua caliente.' },
+        { id: 'A13', n: 2, t: 'Mismo calor en aluminio', q: 'Con el mismo calor del ejercicio A11 (10 000 cal), ¿cuánto subiría la temperatura de 200 g de aluminio (c = 0,22)? ¿Qué te dice esto sobre el calor específico?', partes: [N('Aumento de temperatura', 227.3, '°C', 1.5), T('¿Qué te dice sobre el calor específico?')],
+          sol: 'ΔT = 10 000/(200·0,22) = 10 000/44 ≈ <b>227 °C</b>. Con el mismo calor el aluminio sube unas 4,5 veces más que el agua: tiene calor específico bajo, se calienta (y se enfría) fácil.' },
+        { id: 'A14', n: 2, t: 'Clima de la costa', q: 'Explica por qué en la costa el clima es más templado (menos diferencia entre día y noche) que en el interior.', partes: [T()],
+          sol: 'El agua del mar tiene calor específico muy alto: de día absorbe mucho calor subiendo poco su temperatura, y de noche lo va soltando lentamente. Eso suaviza las temperaturas de la costa. En el interior la tierra (c bajo) se calienta y enfría mucho más.' },
+        { id: 'A15', n: 2, t: 'Hierro que se enfría', q: 'Un trozo de 500 g de hierro (c = 0,11) se enfría de 120 °C a 20 °C. ¿Cuánto calor cede?', partes: [{ ...N('Calor cedido', 5500, 'cal'), abs: true }],
+          sol: 'Q = 500·0,11·(20 − 120) = −5500 cal. Cede <b>5500 cal</b> (el signo menos indica que lo cede).' },
+        { id: 'A16', n: 2, t: 'Masa para mezcla', q: '¿Qué masa de agua a 10 °C hay que mezclar con 200 g de agua a 70 °C para que la mezcla quede a 40 °C? (Piénsalo primero sin hacer cálculos.)', partes: [N('Masa', 200, 'g')],
+          sol: '40 °C está justo en la mitad entre 10 y 70, así que hacen falta <b>masas iguales: 200 g</b>. Con fórmula: 200·(70 − 40) = m·(40 − 10) → 6000 = 30m → m = 200 g.' },
+        { id: 'A17', n: 2, t: 'Fundir y evaporar', q: 'Calcula el calor necesario para fundir 50 g de hielo a 0 °C, y el necesario para evaporar 50 g de agua a 100 °C.', partes: [N('Fundir', 4000, 'cal'), N('Evaporar', 27000, 'cal')],
+          sol: 'Fundir: 50·80 = <b>4000 cal</b>. Evaporar: 50·540 = <b>27 000 cal</b> (casi 7 veces más).' },
+        { id: 'A18', n: 3, t: 'Hierro en agua', q: 'Se echan 200 g de hierro (c = 0,11) a 150 °C en 400 g de agua a 20 °C. Calcula la temperatura de equilibrio.', partes: [N('T de equilibrio', 26.8, '°C', 0.3)],
+          sol: '200·0,11·(150 − T<sub>e</sub>) = 400·(T<sub>e</sub> − 20) → 3300 − 22T<sub>e</sub> = 400T<sub>e</sub> − 8000 → 11 300 = 422T<sub>e</sub> → <b>T<sub>e</sub> ≈ 26,8 °C</b>.' },
+        { id: 'A19', n: 3, t: 'Metal desconocido', q: 'Un metal desconocido de 400 g a 100 °C se echa en 200 g de agua a 20 °C. El equilibrio queda en 36 °C. Calcula el calor específico del metal y di cuál de la tabla podría ser.', partes: [N('c del metal', 0.125, 'cal/(g·°C)', 0.006), O('¿Cuál de la tabla es?', ['Aluminio', 'Hierro', 'Cobre', 'Plomo', 'Ninguno exactamente'], 4)],
+          sol: 'Agua recibe 200·1·16 = 3200 cal. Metal cede 400·c·64 = 25 600·c. c = 3200/25 600 = <b>0,125</b>. No coincide exactamente con ninguno (el más parecido es el hierro, 0,11): podría ser otro metal, o hubo pérdida de calor.' },
+        { id: 'A20', n: 3, t: 'Hielo a agua 40 °C', q: '¿Cuánto calor se necesita para transformar 50 g de hielo a −10 °C en agua a 40 °C?', partes: [N('Calor total', 6250, 'cal')],
+          sol: 'Hielo de −10 a 0: 50·0,5·10 = 250 cal. Fusión: 50·80 = 4000 cal. Agua de 0 a 40: 50·1·40 = 2000 cal. Total: <b>6250 cal</b>.' },
+        { id: 'A21', n: 3, t: 'Curva de calentamiento', q: 'El gráfico muestra cómo cambia la temperatura de <b>100 g</b> de una sustancia sólida mientras recibe calor.', fig: FIG_CURVA,
+          partes: [N('(a) Punto de fusión', 20, '°C'), N('(a) Punto de ebullición', 80, '°C'),
+                   O('(b) Estado entre 2 y 6 kcal', ['Sólido', 'Sólido y líquido', 'Líquido', 'Líquido y gas', 'Gas'], 1),
+                   O('(b) Estado entre 6 y 9 kcal', ['Sólido', 'Sólido y líquido', 'Líquido', 'Líquido y gas', 'Gas'], 2),
+                   N('(c) Calor latente de fusión', 40, 'cal/g'), N('(c) Calor latente de vaporización', 60, 'cal/g'),
+                   N('(d) c en estado sólido', 0.4, 'cal/(g·°C)'), N('(d) c en estado líquido', 0.5, 'cal/(g·°C)'),
+                   O('(e) ¿En qué estado se calienta más rápido?', ['Sólido', 'Líquido', 'Gas'], 0), T('(e) ¿Cómo se ve eso en el gráfico?')],
+          sol: '(a) Fusión 20 °C, ebullición 80 °C (los tramos horizontales). (b) Entre 2 y 6 kcal: sólido y líquido (se está fundiendo); entre 6 y 9: líquido. (c) L<sub>f</sub> = 4000/100 = 40 cal/g; L<sub>v</sub> = 6000/100 = 60 cal/g. (d) Sólido: 2000/(100·50) = 0,4; líquido: 3000/(100·60) = 0,5. (e) En estado <b>sólido</b>: tiene el menor c, y en el gráfico es el tramo <b>más empinado</b> (sube 50 °C con solo 2 kcal).' },
+        { id: 'A22', n: 3, t: 'Hielo en agua tibia', q: 'Se echan 20 g de hielo a 0 °C en 200 g de agua a 50 °C. ¿Alcanza a fundirse todo el hielo? ¿Cuál es la temperatura final? (Pista: el agua aporta el calor para fundir el hielo, y después esa agua de hielo fundido se calienta junto con el resto.)', partes: [O('¿Se funde todo el hielo?', ['Sí', 'No'], 0), N('Temperatura final', 38.2, '°C', 0.3)],
+          sol: 'Fundir el hielo necesita 20·80 = 1600 cal; el agua puede entregar hasta 200·50 = 10 000 cal: <b>sí se funde todo</b>. 200·(50 − T<sub>e</sub>) = 1600 + 20·T<sub>e</sub> → 8400 = 220T<sub>e</sub> → <b>T<sub>e</sub> ≈ 38,2 °C</b>.' },
+    ]
+},
+{
+    id: 's3', nombre: 'Transferencia de calor y dilatación', corto: '3 · Transferencia',
+    repaso: `
+<table class="fg-tabla" style="text-align:left"><tr><th>Forma</th><th>Cómo ocurre</th><th>Ejemplos</th></tr>
+<tr><td><b>Conducción</b></td><td style="text-align:left">Por contacto: las partículas que vibran más chocan con sus vecinas. <b>Sin movimiento de materia.</b> Sobre todo en sólidos; los metales conducen bien.</td><td style="text-align:left">Mango de la cuchara en la sopa; la plancha.</td></tr>
+<tr><td><b>Convección</b></td><td style="text-align:left">En fluidos: lo caliente se dilata, queda menos denso y <b>sube</b>; lo frío baja. Corrientes de convección. <b>Hay movimiento de materia.</b></td><td style="text-align:left">Agua hirviendo; estufa que calienta la pieza; brisas.</td></tr>
+<tr><td><b>Radiación</b></td><td style="text-align:left">Ondas electromagnéticas (infrarrojo). <b>No necesita materia</b>: viaja en el vacío. Lo oscuro absorbe y emite más.</td><td style="text-align:left">El Sol; una fogata a distancia; auto negro al sol.</td></tr></table>
+<ul><li><b>Aislantes:</b> madera, plástico, lana, plumavit, <b>aire quieto</b> (lana y plumas aíslan porque atrapan aire).</li>
+<li><b>Termo:</b> el vacío entre paredes impide conducción y convección; las paredes plateadas reflejan la radiación.</li>
+<li><b>Dilatación:</b> al calentarse, las partículas vibran más y se separan. Juntas de dilatación en puentes y rieles; cables que cuelgan más en verano; tapa metálica que se suelta con agua caliente.</li>
+<li><b>Anomalía del agua:</b> entre 0 y 4 °C el agua se contrae al calentarse; su máxima densidad está a 4 °C. El hielo flota, los lagos se congelan de arriba hacia abajo y en el fondo queda agua a 4 °C.</li></ul>
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+La baldosa se siente más fría que la alfombra, pero están a la <b>misma temperatura</b>: la baldosa conduce mejor y saca el calor del pie más rápido. La convección no ocurre en sólidos. La radiación es la única que funciona en el vacío. "El calor sube" está mal dicho: sube el <b>aire caliente</b>.</div>`,
+    ej: [
+        { id: 'A23', n: 1, t: 'Identificar la forma', q: 'Indica la forma de transferencia principal en cada caso.', partes: [
+            O('(a) Se te calienta la mano al tomar una taza de té', ['Conducción', 'Convección', 'Radiación'], 0),
+            O('(b) Te bronceas en la playa', ['Conducción', 'Convección', 'Radiación'], 2),
+            O('(c) En una olla, el agua del fondo sube y la de arriba baja', ['Conducción', 'Convección', 'Radiación'], 1),
+            O('(d) Sientes calor frente a una chimenea a 2 m', ['Conducción', 'Convección', 'Radiación'], 2)],
+          sol: '(a) Conducción. (b) Radiación. (c) Convección. (d) Radiación.' },
+        { id: 'A24', n: 2, t: 'Estufa abajo, aire arriba', q: '¿Por qué la estufa se pone cerca del suelo y el aire acondicionado cerca del techo?', partes: [T()],
+          sol: 'La estufa calienta el aire de abajo, que sube y deja espacio para que baje el aire frío: se forma una corriente de convección que recorre toda la pieza. El aire acondicionado enfría el aire de arriba, que se hace más denso y baja. Al revés no se formarían esas corrientes.' },
+        { id: 'A25', n: 2, t: 'Partes del termo', q: 'Explica las tres partes de un termo y qué forma de transferencia bloquea cada una.', partes: [T()],
+          sol: '<b>Vacío</b> entre las dos paredes: sin materia no hay conducción ni convección. <b>Paredes plateadas</b>: reflejan la radiación. <b>Tapa aislante</b>: evita la convección del aire y la pérdida por arriba.' },
+        { id: 'A26', n: 2, t: 'Brisa marina', q: 'Durante el día, ¿la brisa en la playa sopla del mar hacia la tierra o al revés? ¿Y en la noche? Explica usando calor específico y convección.', partes: [
+            O('De día la brisa sopla', ['Del mar a la tierra', 'De la tierra al mar'], 0), O('De noche la brisa sopla', ['Del mar a la tierra', 'De la tierra al mar'], 1), T('Explicación')],
+          sol: 'De día la tierra (c bajo) se calienta más que el mar; el aire sobre la tierra se calienta, se hace menos denso y sube, y el aire frío del mar ocupa su lugar: <b>del mar a la tierra</b>. De noche la tierra se enfría más rápido y es al revés: <b>de la tierra al mar</b>.' },
+        { id: 'A27', n: 2, t: 'Lana esponjosa vs mojada', q: '¿Por qué una prenda de lana abriga más si está suelta y esponjosa que si está mojada y aplastada?', partes: [T()],
+          sol: 'La lana esponjosa atrapa mucho <b>aire quieto</b>, que es muy mal conductor. Mojada, el agua reemplaza al aire y conduce el calor mucho mejor; aplastada, pierde el aire atrapado.' },
+        { id: 'A28', n: 2, t: 'Botella en el congelador', q: 'Explica por qué no conviene llenar hasta el borde una botella de vidrio con agua y meterla al congelador.', partes: [T()],
+          sol: 'Por el comportamiento anómalo del agua: al congelarse <b>aumenta su volumen</b> (el hielo es menos denso). Si la botella está llena, el hielo no tiene espacio y la revienta.' },
+        { id: 'A29', n: 3, t: 'Iglú', q: 'Un iglú está hecho de hielo, pero adentro puede haber 10 °C más que afuera. ¿Cómo es posible?', partes: [T()],
+          sol: 'El hielo compacto y la nieve son <b>malos conductores</b> (aislantes; la nieve tiene aire atrapado). El calor del cuerpo de las personas queda adentro; la forma de cúpula y la entrada baja evitan que se escape el aire caliente por convección.' },
+        { id: 'A30', n: 3, t: 'Lago congelado', q: 'Un lago está cubierto de hielo en invierno. Describe cómo varía la temperatura desde la superficie hasta el fondo y explica por qué los peces sobreviven.', partes: [N('Temperatura del agua en el fondo', 4, '°C', 0.01), T('Explicación')],
+          sol: 'Arriba el hielo está a 0 °C o menos; justo bajo el hielo el agua está a 0 °C, y la temperatura sube con la profundidad hasta <b>4 °C en el fondo</b>. El agua a 4 °C es la más densa y se queda abajo; el hielo flota y aísla, así que el lago no se congela entero y los peces viven en el fondo.' },
+    ]
+},
+{
+    id: 's4', nombre: 'Carga y electrización', corto: '4 · Electrización',
+    repaso: `
+<ul><li>Protones (+, en el núcleo), electrones (−), neutrones (sin carga). <b>Neutro</b> = igual número de protones y electrones, no "sin cargas".</li>
+<li>En los sólidos <b>solo se mueven los electrones</b>. Negativo = <b>ganó</b> electrones; positivo = <b>perdió</b> electrones. Nunca "ganó protones".</li>
+<li><b>Cargas iguales se repelen; distintas se atraen.</b></li>
+<li><b>Conservación de la carga:</b> no se crea ni se destruye, solo pasa de un cuerpo a otro.</li>
+<li><b>Conductores</b> (metales, cuerpo humano, agua con sales) y <b>aisladores</b> (plástico, vidrio, goma, madera seca). La <b>tierra</b> puede dar o recibir electrones.</li>
+<li>1 μC (microcoulomb) = 0,000001 C.</li></ul>
+<table class="fg-tabla" style="text-align:left"><tr><th>Método</th><th>Qué pasa</th><th>Carga final</th></tr>
+<tr><td><b>Frotamiento</b></td><td style="text-align:left">Dos materiales distintos se frotan; uno le arranca electrones al otro.</td><td style="text-align:left">Signos <b>opuestos</b>, igual cantidad.</td></tr>
+<tr><td><b>Contacto</b></td><td style="text-align:left">Un cuerpo cargado toca a otro y la carga se reparte.</td><td style="text-align:left"><b>Mismo signo</b>. Esferas idénticas: el promedio (sumando con signo).</td></tr>
+<tr><td><b>Inducción</b></td><td style="text-align:left">Se acerca sin tocar, se conecta a tierra, se desconecta la tierra y recién después se aleja el inductor.</td><td style="text-align:left">Signo <b>opuesto</b> al inductor.</td></tr>
+<tr><td><b>Polarización</b></td><td style="text-align:left">Un cuerpo cargado se acerca a un aislador neutro: las cargas de cada molécula se desplazan un poco.</td><td style="text-align:left">Sigue <b>neutro</b>, pero es atraído.</td></tr></table>
+<b>Serie triboeléctrica</b> (de más positivo a más negativo): piel · vidrio · pelo · lana · seda · papel · algodón · goma · plástico/PVC · teflón. El que está más abajo gana electrones.
+<h4>Inducción paso a paso (barra negativa → esfera positiva)</h4>
+1) Se acerca la barra: los electrones de la esfera se van al lado lejano. 2) Se conecta a tierra: esos electrones se van a tierra. 3) Se desconecta la tierra con la barra cerca. 4) Se aleja la barra: la esfera queda <b>positiva</b>.
+<h4>Electroscopio</h4>
+Dos láminas que se separan si tienen carga del mismo signo. Si se acerca algo cargado sin tocar, se abren y se cierran al alejarlo; si se toca, quedan abiertas. Si está cargado negativo y se le acerca algo negativo, se abren más.
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+<b>La atracción no prueba que algo esté cargado</b> (un papelito neutro es atraído por polarización); <b>solo la repulsión prueba carga</b>. Al frotar, los dos quedan con igual cantidad y signo contrario. En inducción, si se aleja la barra antes de cortar la tierra, queda neutra. +8 y −2 al tocarse dan +3 cada una, no +5.</div>`,
+    ej: [
+        { id: 'B1', n: 1, t: 'Vidrio y seda', q: 'Una barra de vidrio frotada con seda queda positiva. ¿Qué pasó con los electrones? ¿Qué carga tiene la seda?', partes: [
+            O('El vidrio…', ['Ganó electrones', 'Perdió electrones', 'Ganó protones', 'Perdió protones'], 1), O('La seda queda', ['Positiva', 'Negativa', 'Neutra'], 1)],
+          sol: 'El vidrio <b>perdió electrones</b>, que pasaron a la seda. La seda queda <b>negativa</b>, con la misma cantidad de carga que el vidrio pero de signo contrario.' },
+        { id: 'B2', n: 1, t: 'Contacto +8 y −2', q: 'Dos esferas metálicas idénticas tienen +8 μC y −2 μC. Se tocan y se separan. ¿Qué carga queda en cada una?', partes: [N('Carga de cada una', 3, 'μC')],
+          sol: 'Total: +8 − 2 = +6 μC, repartido en dos esferas iguales: <b>+3 μC cada una</b>.' },
+        { id: 'B3', n: 2, t: 'Peineta y papelitos', q: 'Una peineta frotada con el pelo atrae papelitos. Un alumno concluye que los papelitos tienen carga positiva. ¿Tiene razón?', partes: [O('¿Tiene razón?', ['Sí', 'No'], 1), T('Explica')],
+          sol: '<b>No.</b> Un objeto neutro también es atraído (polarización). La atracción no prueba que estén cargados; solo una repulsión lo probaría.' },
+        { id: 'B4', n: 2, t: 'Tres esferas', q: 'Tres esferas idénticas: A = +12 μC, B neutra, C = −6 μC. Primero A toca a B; luego B toca a C. Calcula la carga final de cada esfera.', partes: [N('Carga final de A', 6, 'μC', 0.01), N('Carga final de B', 0, 'μC', 0.01), N('Carga final de C', 0, 'μC', 0.01)],
+          sol: 'A toca B: (12 + 0)/2 = +6 cada una. B toca C: (6 − 6)/2 = 0 cada una. <b>A = +6, B = 0, C = 0</b>. Total antes: 12 + 0 − 6 = +6; después: 6 + 0 + 0 = +6. ✓' },
+        { id: 'B5', n: 2, t: 'Globo y paño', q: 'Se frota un globo con un paño de lana y el globo queda con −3 μC. ¿Qué carga tiene el paño? (Escribe el signo.)', partes: [N('Carga del paño', 3, 'μC', 0.01), T('¿Por qué?')],
+          sol: '<b>+3 μC</b>: los electrones que ganó el globo los perdió el paño. La carga total sigue siendo cero.' },
+        { id: 'B6', n: 2, t: 'Serie triboeléctrica', q: 'Usando la serie triboeléctrica: si frotas una regla de plástico con lana, ¿qué carga tiene cada una? ¿Y si frotas vidrio con lana?', partes: [
+            O('Plástico (frotado con lana)', ['Positivo', 'Negativo'], 1), O('Lana (frotada con plástico)', ['Positiva', 'Negativa'], 0),
+            O('Vidrio (frotado con lana)', ['Positivo', 'Negativo'], 0), O('Lana (frotada con vidrio)', ['Positiva', 'Negativa'], 1)],
+          sol: 'Plástico con lana: el plástico está más abajo, gana electrones → <b>plástico negativo, lana positiva</b>. Vidrio con lana: el vidrio está más arriba, pierde electrones → <b>vidrio positivo, lana negativa</b>.' },
+        { id: 'B7', n: 2, t: 'Electroscopio y barra +', q: 'Se acerca (sin tocar) una barra positiva a un electroscopio neutro.', partes: [
+            O('La esfera del electroscopio queda', ['Positiva', 'Negativa', 'Neutra'], 1), O('Las láminas quedan', ['Positivas', 'Negativas', 'Neutras'], 0),
+            O('Al alejar la barra, las láminas', ['Se abren más', 'Se cierran', 'Quedan igual de abiertas'], 1)],
+          sol: 'La barra positiva atrae electrones hacia la esfera: <b>esfera negativa, láminas positivas</b>, que se repelen y se abren. Al alejar la barra los electrones se reparten de nuevo y las láminas <b>se cierran</b>.' },
+        { id: 'B8', n: 3, t: 'Cargar electroscopio negativo', q: 'Explica paso a paso cómo cargarías un electroscopio <b>negativamente</b> usando solo una barra <b>positiva</b>, sin que la barra lo toque. Indica qué partículas se mueven en cada paso y hacia dónde.', partes: [T('Pasos')],
+          sol: '(1) Acercar la barra positiva sin tocar: atrae electrones a la esfera; láminas positivas, se abren. (2) Tocar la esfera con el dedo (tierra) con la barra cerca: <b>suben electrones desde la tierra</b>, atraídos por la barra. (3) Retirar el dedo con la barra todavía cerca. (4) Alejar la barra: los electrones extra se reparten; queda <b>negativo</b> y las láminas se abren.' },
+        { id: 'B9', n: 3, t: 'Averiguar el signo', q: 'Tienes una esfera cargada pero no sabes el signo, y una barra de vidrio que acabas de frotar con seda. Diseña un experimento para averiguar el signo. ¿Por qué es mejor fijarse en la repulsión que en la atracción?', partes: [T()],
+          sol: 'El vidrio frotado con seda queda <b>positivo</b>. Se acerca a la esfera colgando de un hilo: si la <b>repele</b>, la esfera es positiva; si la atrae, es negativa (aquí sí sirve porque ya sabemos que está cargada). La repulsión es mejor prueba porque la atracción también ocurre con objetos neutros (polarización).' },
+    ]
+},
+{
+    id: 's5', nombre: 'Fuerza y campo eléctrico', corto: '5 · Fuerza y campo',
+    repaso: `
+<div class="fg-formula"><b>Ley de Coulomb:</b> F = k · q<sub>1</sub> · q<sub>2</sub> / d² &nbsp;&nbsp; k = 9 000 000 000 N·m²/C²<br>
+<b>Atajo con microcoulombs</b> (cargas en μC, distancia en metros): F = 0,009 · q<sub>1</sub> · q<sub>2</sub> / d² (en N)</div>
+La fuerza es directamente proporcional al producto de las cargas e <b>inversamente proporcional al cuadrado de la distancia</b>. Las dos cargas sienten <b>la misma fuerza</b> (acción y reacción).
+<table class="fg-tabla"><tr><th>Cambio</th><th>Fuerza nueva</th></tr>
+<tr><td>Una carga se duplica</td><td>2F</td></tr><tr><td>Las dos se duplican</td><td>4F</td></tr>
+<tr><td>La distancia se duplica</td><td>F/4</td></tr><tr><td>La distancia se triplica</td><td>F/9</td></tr>
+<tr><td>La distancia a la mitad</td><td>4F</td></tr><tr><td>Ambas cargas ×2 y distancia ×2</td><td>F (igual)</td></tr></table>
+<h4>Ejemplo: tercera carga en equilibrio</h4>
++4 μC en x = 0 y +1 μC en x = 3 m. Como ambas son positivas, solo entre ellas las fuerzas apuntan en sentidos opuestos, y el punto queda más cerca de la carga chica. 4/x² = 1/(3 − x)² → 2/x = 1/(3 − x) → 6 − 2x = x → <b>x = 2 m</b>.
+<h4>Campo eléctrico</h4>
+<div class="fg-formula">E = F / q &nbsp; (N/C) &nbsp;&nbsp;·&nbsp;&nbsp; E = k · Q / d² (carga puntual)</div>
+<ul><li>E apunta hacia donde sería empujada una carga <b>positiva</b>: <b>sale</b> de las positivas y <b>entra</b> a las negativas.</li>
+<li>Sobre una carga <b>negativa</b> la fuerza va en <b>sentido contrario</b> al campo.</li>
+<li>Líneas de campo: salen de +, llegan a −, <b>nunca se cruzan</b>, más juntas = campo más intenso; el número de líneas es proporcional a la carga.</li></ul>
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+Si la distancia se duplica, la fuerza baja a la <b>cuarta parte</b>, no a la mitad. La carga grande no ejerce más fuerza que la chica: son iguales y opuestas. El campo existe aunque no haya carga ahí, y no depende de la carga de prueba. Fuerza sobre un electrón: contraria a las líneas de campo. Revisa que la distancia esté en metros (30 cm = 0,3 m).</div>`,
+    ej: [
+        { id: 'B10', n: 1, t: 'Proporciones de Coulomb', q: 'Dos cargas se atraen con fuerza F. ¿Qué fuerza tendrán si…', partes: [
+            O('(a) la distancia se triplica', ['F/3', 'F/9', '3F', '9F'], 1), O('(b) la distancia se reduce a la mitad', ['F/2', '2F', '4F', 'F/4'], 2),
+            N('(c) una carga se triplica y la otra se reduce a la mitad: queda ___ · F', 1.5)],
+          sol: '(a) <b>F/9</b>. (b) <b>4F</b>. (c) 3 · ½ = <b>1,5 F</b>.' },
+        { id: 'B11', n: 1, t: 'Fuerza a 3 m', q: 'Una carga de +2 μC y otra de +3 μC están a 3 m. Calcula la fuerza y di si es atractiva o repulsiva.', partes: [N('Fuerza', 0.006, 'N', 0.0002), O('Tipo', ['Atractiva', 'Repulsiva'], 1)],
+          sol: 'F = 0,009 · 2·3 / 3² = 0,009 · 6/9 = <b>0,006 N</b>, <b>repulsiva</b> (las dos son positivas).' },
+        { id: 'B12', n: 2, t: 'Fuerza a 30 cm', q: 'Calcula la fuerza entre +4 μC y −5 μC separadas 30 cm. (¡Cuidado con la unidad de distancia!)', partes: [N('Fuerza', 2, 'N', 0.02), O('Tipo', ['Atractiva', 'Repulsiva'], 0)],
+          sol: 'd = 0,3 m, d² = 0,09. F = 0,009 · 20 / 0,09 = <b>2 N</b>, <b>atractiva</b>.' },
+        { id: 'B13', n: 2, t: 'Encontrar la distancia', q: 'Dos cargas de +1 μC se repelen con 0,9 N. ¿A qué distancia están? (en metros)', partes: [N('Distancia', 0.1, 'm', 0.002)],
+          sol: '0,9 = 0,009 · 1/d² → d² = 0,009/0,9 = 0,01 → <b>d = 0,1 m</b> = 10 cm.' },
+        { id: 'B14', n: 2, t: 'Fuerza en un campo', q: 'En un punto el campo eléctrico vale 3000 N/C hacia la derecha. ¿Qué fuerza siente una carga de +2 μC? ¿Y una de −2 μC?', partes: [
+            N('Valor de la fuerza', 0.006, 'N', 0.0002), O('Sentido sobre +2 μC', ['Derecha', 'Izquierda'], 0), O('Sentido sobre −2 μC', ['Derecha', 'Izquierda'], 1)],
+          sol: 'F = E·q = 3000 · 0,000002 = <b>0,006 N</b>. Sobre +2 μC: hacia la <b>derecha</b>. Sobre −2 μC: mismo valor, hacia la <b>izquierda</b>.' },
+        { id: 'B15', n: 2, t: 'Campo y distancia', q: 'El campo de una carga puntual vale E a 1 m. ¿Cuánto vale a 2 m? ¿Y a 50 cm?', partes: [
+            O('A 2 m', ['E/2', 'E/4', '2E', '4E'], 1), O('A 50 cm', ['E/2', 'E/4', '2E', '4E'], 3)],
+          sol: 'A 2 m (el doble): <b>E/4</b>. A 50 cm (la mitad): <b>4E</b>.' },
+        { id: 'B16', n: 2, t: 'Acción y reacción', q: 'Una carga A de +9 μC y un electrón están separados. ¿Quién ejerce más fuerza sobre el otro?', partes: [O('¿Quién ejerce más fuerza?', ['La carga A', 'El electrón', 'Las dos fuerzas son iguales'], 2), T('Justifica')],
+          sol: 'Las dos fuerzas son <b>iguales</b> en valor y opuestas (acción y reacción). En la fórmula aparece el producto q<sub>1</sub>q<sub>2</sub>, que es el mismo para las dos.' },
+        { id: 'B17', n: 3, t: 'Contar líneas de campo', q: 'En un dibujo, de la carga A salen 16 líneas de campo; 8 de ellas llegan a la carga B y las demás se van lejos.', partes: [
+            O('Signo de A', ['Positiva', 'Negativa'], 0), O('Signo de B', ['Positiva', 'Negativa'], 1), N('|carga de A| es ___ veces |carga de B|', 2)],
+          sol: 'Las líneas <b>salen</b> de A: positiva. <b>Llegan</b> a B: negativa. Líneas proporcionales a la carga: 16 contra 8 → A tiene <b>el doble</b>.' },
+        { id: 'B18', n: 3, t: 'Punto de equilibrio', q: 'Una carga de +9 μC está en x = 0 y otra de +1 μC en x = 4 m. ¿En qué punto la fuerza sobre una tercera carga sería cero? ¿Por qué no puede estar fuera del segmento?', partes: [N('Posición x', 3, 'm', 0.02), T('¿Por qué no fuera del segmento?')],
+          sol: '9/x² = 1/(4 − x)² → 3/x = 1/(4 − x) → 12 − 3x = x → <b>x = 3 m</b>. Fuera del segmento las dos fuerzas apuntan para el mismo lado (ambas cargas positivas) y no pueden anularse.' },
+        { id: 'B19', n: 3, t: 'Tres cargas en línea', q: 'Tres cargas iguales +q en x = 0, x = 1 m y x = 2 m. ¿Cuál siente la mayor fuerza neta? ¿Alguna siente fuerza cero?', partes: [
+            O('Mayor fuerza neta', ['La de x = 0', 'La del medio', 'La de x = 2', 'Las de los extremos (iguales)'], 3), O('¿Alguna siente fuerza cero?', ['Ninguna', 'La del medio', 'La de x = 0'], 1)],
+          sol: 'La del <b>medio</b> siente fuerza cero (la empujan igual desde ambos lados). Las de los <b>extremos</b> sienten la mayor (iguales): la vecina a 1 m más la del otro extremo a 2 m, empujando hacia el mismo lado: F + F/4 = 1,25 F.' },
+    ]
+},
+{
+    id: 's6', nombre: 'Circuitos, potencia y energía', corto: '6 · Circuitos',
+    repaso: `
+<ul><li><b>Corriente (I):</b> carga que pasa por segundo, en ampere (A). Se mide con <b>amperímetro en serie</b>.</li>
+<li><b>Voltaje (V):</b> energía que la pila da a cada coulomb; "empuja" la corriente. Volt (V). Se mide con <b>voltímetro en paralelo</b>.</li>
+<li><b>Resistencia (R):</b> oposición al paso de la corriente, en ohm (Ω).</li>
+<li><b>Cortocircuito:</b> camino sin resistencia, la corriente se dispara. El <b>fusible/disyuntor</b> corta si la corriente supera su límite.</li></ul>
+<div class="fg-formula"><b>Ley de Ohm:</b> V = I · R &nbsp;·&nbsp; I = V / R &nbsp;·&nbsp; R = V / I</div>
+<table class="fg-tabla"><tr><th></th><th>Serie (un camino)</th><th>Paralelo (varios caminos)</th></tr>
+<tr><td>Corriente</td><td>la misma en todas</td><td>se reparte: I = I<sub>1</sub> + I<sub>2</sub></td></tr>
+<tr><td>Voltaje</td><td>se reparte: V = V<sub>1</sub> + V<sub>2</sub></td><td>el mismo en todas</td></tr>
+<tr><td>R equivalente</td><td>R<sub>1</sub> + R<sub>2</sub> + … (aumenta)</td><td>1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub> (disminuye)<br>Dos: R<sub>1</sub>·R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</td></tr>
+<tr><td>Si una se corta</td><td>se apagan todas</td><td>las otras siguen igual</td></tr></table>
+<div class="fg-formula"><b>Potencia:</b> P = V·I = I²·R = V²/R (watt) &nbsp;·&nbsp; <b>Energía:</b> E = P·t<br>
+Cuenta de la luz: kWh = kW × horas · Costo = kWh × precio · 1 kW = 1000 W · Red en Chile: 220 V<br>
+Eficiencia = energía útil / energía consumida × 100 %</div>
+<b>Brillo:</b> lo da la potencia; con ampolletas iguales brilla más la que tiene más corriente.
+<h4>Ejemplo: circuito mixto</h4>
+${svgCircuito({ bat: '24 V', e1: 'R₁ = 4 Ω', e2: 'R₂ = 6 Ω', e3: 'R₃ = 12 Ω' })}
+1) Paralelo: 6·12/18 = 4 Ω. 2) Serie: R<sub>eq</sub> = 4 + 4 = 8 Ω. 3) I = 24/8 = 3 A (pasa entera por R<sub>1</sub>). 4) V<sub>1</sub> = 12 V; al paralelo le quedan 12 V. 5) I<sub>2</sub> = 12/6 = 2 A, I<sub>3</sub> = 12/12 = 1 A (suman 3 ✓). 6) P total = 24·3 = 72 W.
+<div class="fg-trampa"><b class="t">Trampas típicas</b>
+La corriente <b>no se gasta</b>: en serie es la misma antes y después de cada ampolleta (lo que se gasta es energía). En paralelo, R<sub>eq</sub> es <b>menor que la más chica</b>. Más ampolletas en paralelo = <b>más</b> corriente total. El kWh es energía: <b>pasa los minutos a horas</b> (6 min = 0,1 h). Amperímetro en serie, voltímetro en paralelo.</div>`,
+    ej: [
+        { id: 'B20', n: 1, t: 'Ohm directo', q: 'Una resistencia de 20 Ω se conecta a 12 V. ¿Qué corriente circula?', partes: [N('Corriente', 0.6, 'A', 0.01)],
+          sol: 'I = 12/20 = <b>0,6 A</b>.' },
+        { id: 'B21', n: 1, t: 'Ampolleta a 220 V', q: 'Por una ampolleta conectada a 220 V circulan 0,5 A. ¿Cuál es su resistencia y su potencia?', partes: [N('Resistencia', 440, 'Ω'), N('Potencia', 110, 'W')],
+          sol: 'R = 220/0,5 = <b>440 Ω</b>. P = 220·0,5 = <b>110 W</b>.' },
+        { id: 'B22', n: 1, t: 'Tres en serie', q: 'Tres resistencias de 4, 6 y 2 Ω en serie con una batería de 24 V. Calcula R<sub>eq</sub>, la corriente y el voltaje en cada una.', partes: [N('R<sub>eq</sub>', 12, 'Ω'), N('Corriente', 2, 'A'), N('Voltaje en 4 Ω', 8, 'V'), N('Voltaje en 6 Ω', 12, 'V'), N('Voltaje en 2 Ω', 4, 'V')],
+          sol: 'R<sub>eq</sub> = 12 Ω. I = 24/12 = 2 A (la misma en las tres). V = 8 V, 12 V y 4 V (suman 24 ✓).' },
+        { id: 'B23', n: 1, t: 'Dos en paralelo', q: 'Dos resistencias de 6 y 3 Ω en paralelo con 12 V. Calcula R<sub>eq</sub>, la corriente total y la de cada una.', partes: [N('R<sub>eq</sub>', 2, 'Ω'), N('Corriente total', 6, 'A'), N('Corriente en 6 Ω', 2, 'A'), N('Corriente en 3 Ω', 4, 'A')],
+          sol: 'R<sub>eq</sub> = 6·3/9 = <b>2 Ω</b>. I = 12/2 = <b>6 A</b>. I<sub>6</sub> = 12/6 = 2 A, I<sub>3</sub> = 12/3 = 4 A (suman 6 ✓).' },
+        { id: 'B24', n: 2, t: 'Gráfico V vs I', q: 'Para dos resistencias se midió: con I = 2 A, la resistencia 1 tiene 10 V y la resistencia 2 tiene 4 V (las dos son rectas que pasan por el origen en un gráfico V vs I).', partes: [
+            N('R<sub>1</sub>', 5, 'Ω'), N('R<sub>2</sub>', 2, 'Ω'), O('¿Cuál recta tiene mayor pendiente?', ['La de R₁', 'La de R₂', 'Igual'], 0), N('Si se conectan en serie a 14 V, la corriente es', 2, 'A')],
+          sol: 'R<sub>1</sub> = 10/2 = 5 Ω; R<sub>2</sub> = 4/2 = 2 Ω. La pendiente de V vs I es la resistencia: la de <b>R<sub>1</sub></b> es más empinada. En serie: 7 Ω → I = 14/7 = 2 A.' },
+        { id: 'B25', n: 2, t: 'Hervidor', q: 'Un hervidor dice "2200 W, 220 V". Calcula la corriente y su resistencia. Si se usa 6 minutos tres veces al día, ¿cuántos kWh gasta en 30 días? ¿Cuánto cuesta si el kWh vale $200?', partes: [
+            N('Corriente', 10, 'A'), N('Resistencia', 22, 'Ω'), N('Energía en 30 días', 19.8, 'kWh', 0.1), N('Costo', 3960, '$', 20)],
+          sol: 'I = 2200/220 = <b>10 A</b>. R = 220/10 = <b>22 Ω</b>. Por día: 3·6 = 18 min = 0,3 h → 2,2 kW · 0,3 h = 0,66 kWh. En 30 días: <b>19,8 kWh</b>. Costo: 19,8·200 = <b>$3960</b>.' },
+        { id: 'B26', n: 2, t: 'Serie vs paralelo', q: 'Dos ampolletas iguales se conectan primero en serie y después en paralelo a la misma pila.', partes: [
+            O('¿En qué caso brillan más?', ['En serie', 'En paralelo', 'Igual'], 1),
+            O('En serie, si se suelta una, la otra', ['Se apaga', 'Sigue igual', 'Brilla más'], 0),
+            O('En paralelo, si se suelta una, la otra', ['Se apaga', 'Sigue igual', 'Brilla más'], 1)],
+          sol: '<b>En paralelo brillan más</b>: cada una recibe todo el voltaje. En serie cada una recibe la mitad del voltaje y la mitad de la corriente: un cuarto de la potencia. Si se suelta una: en serie se apagan las dos; en paralelo la otra sigue igual.' },
+        { id: 'B27', n: 2, t: 'Casa en paralelo', q: '¿Por qué en las casas los artefactos se conectan en paralelo y no en serie? Da dos razones.', partes: [T()],
+          sol: '(1) Todos reciben los mismos 220 V para los que están hechos. (2) Cada uno funciona independiente: se puede apagar o quemar uno sin que se apaguen los demás.' },
+        { id: 'B28', n: 2, t: 'Incandescente vs LED', q: 'Una ampolleta incandescente de 60 W y una LED de 9 W dan la misma luz. Si se usan 1000 horas, ¿cuántos kWh se ahorran con la LED? ¿Cuántos pesos, si el kWh vale $200? La incandescente transforma solo un 5 % en luz: ¿qué pasa con el resto?', partes: [
+            N('kWh ahorrados', 51, 'kWh'), N('Ahorro', 10200, '$', 20), T('¿Qué pasa con el 95 % restante?')],
+          sol: '(60 − 9) W · 1000 h = 51 000 Wh = <b>51 kWh</b>. 51·200 = <b>$10 200</b>. El 95 % se transforma en <b>calor</b> (por eso quema): energía desperdiciada.' },
+        { id: 'B29', n: 3, t: 'Brillo de tres ampolletas', q: 'En el circuito, las tres ampolletas son <b>idénticas</b>.', fig: svgCircuito({ bat: 'V', e1: 'A', e2: 'B', e3: 'C', tipo: 'L' }),
+          partes: [O('(a) Orden de brillo', ['A > B = C', 'B = C > A', 'A = B = C', 'A > B > C'], 0),
+                   O('(b) Si C se quema, A', ['Brilla más', 'Brilla menos', 'Brilla igual'], 1),
+                   O('(b) Si C se quema, B', ['Brilla más', 'Brilla menos', 'Brilla igual'], 0), T('Justifica con la corriente')],
+          sol: '(a) <b>A brilla más</b>; B y C igual entre sí y menos: toda la corriente pasa por A y se divide en dos partes iguales entre B y C (un cuarto de la potencia de A). (b) Si C se quema quedan A y B en serie: la resistencia sube de 1,5R a 2R y la corriente total <b>baja</b> → <b>A brilla menos</b>. Por B antes pasaba la mitad (V/3R); ahora pasa toda (V/2R, más) → <b>B brilla más</b>.' },
+        { id: 'B30', n: 3, t: 'Circuito mixto de 4', q: 'R<sub>1</sub> = 2 Ω en serie con un paralelo de R<sub>2</sub> = 3 Ω y R<sub>3</sub> = 6 Ω, y todo eso en serie con R<sub>4</sub> = 4 Ω; batería de 16 V.', partes: [
+            N('R<sub>eq</sub>', 8, 'Ω'), N('Corriente total', 2, 'A'), N('V<sub>1</sub>', 4, 'V'), N('V del paralelo', 4, 'V'), N('V<sub>4</sub>', 8, 'V'),
+            N('I<sub>2</sub>', 1.33, 'A', 0.02), N('I<sub>3</sub>', 0.67, 'A', 0.02), N('Potencia de la batería', 32, 'W')],
+          sol: 'Paralelo: 3·6/9 = 2 Ω. R<sub>eq</sub> = 2 + 2 + 4 = <b>8 Ω</b>. I = 16/8 = <b>2 A</b>. V<sub>1</sub> = 4 V, V<sub>23</sub> = 4 V, V<sub>4</sub> = 8 V (suman 16 ✓). I<sub>2</sub> = 4/3 ≈ 1,33 A, I<sub>3</sub> = 4/6 ≈ 0,67 A (suman 2 ✓). P = 16·2 = <b>32 W</b>.' },
+        { id: 'B31', n: 3, t: 'Disyuntor de cocina', q: 'Un disyuntor de una cocina corta a 16 A (red de 220 V). ¿Cuál es la potencia máxima que se puede conectar? ¿Se puede usar al mismo tiempo un hervidor de 2000 W, una estufa de 1500 W y un microondas de 1000 W?', partes: [
+            N('Potencia máxima', 3520, 'W'), O('¿Se pueden usar los tres juntos?', ['Sí', 'No'], 1)],
+          sol: 'P<sub>máx</sub> = 220·16 = <b>3520 W</b>. Juntos suman 4500 W &gt; 3520 W: <b>no</b>, el disyuntor se cae (serían ≈ 20,5 A).' },
+        { id: 'B32', n: 3, t: 'Cuenta de la luz', q: 'En una casa: refrigerador de 150 W todo el día; TV de 100 W 5 h al día; 10 ampolletas LED de 9 W 6 h al día. Calcula la energía diaria, la mensual (30 días) y el costo mensual con el kWh a $200.', partes: [
+            N('Energía diaria', 4.64, 'kWh', 0.02), N('Energía mensual', 139.2, 'kWh', 0.5), N('Costo mensual', 27840, '$', 100), O('¿Qué artefacto pesa más en la cuenta?', ['Refrigerador', 'TV', 'Ampolletas'], 0)],
+          sol: 'Refrigerador 0,15·24 = 3,6 kWh; TV 0,1·5 = 0,5 kWh; ampolletas 0,09·6 = 0,54 kWh. <b>Por día: 4,64 kWh</b>. Mes: <b>139,2 kWh</b>. Costo: <b>$27 840</b>. Pesa más el <b>refrigerador</b> (poca potencia, pero 24 horas).' },
+        { id: 'B33', n: 3, t: 'Máxima y mínima potencia', q: 'Tienes una pila de 12 V y dos resistencias de 6 Ω. ¿Cómo las conectas para que la pila entregue la <b>mayor</b> potencia posible? ¿Y la menor? Calcula ambas.', partes: [
+            O('Mayor potencia conectándolas en', ['Serie', 'Paralelo'], 1), N('Potencia mayor', 48, 'W'), N('Potencia menor', 12, 'W')],
+          sol: 'Mayor: <b>paralelo</b> (3 Ω, más corriente): P = 144/3 = <b>48 W</b>. Menor: serie (12 Ω): P = 144/12 = <b>12 W</b>.' },
+        { id: 'B34', n: 3, t: 'Amperímetro mal conectado', q: 'En un circuito con una pila y una ampolleta, un alumno conecta el amperímetro en paralelo con la ampolleta. ¿Qué pasa? ¿Por qué es peligroso para el amperímetro?', partes: [T()],
+          sol: 'El amperímetro tiene resistencia casi cero. En paralelo, la corriente se va casi toda por él: la ampolleta se apaga y es como un <b>cortocircuito</b>. Pasa una corriente enorme por el amperímetro y se puede quemar.' },
+    ]
+},
+];
+
+// ── Ensayo ──────────────────────────────────────────────────
+const FE_TEMAS = { T: 'Calor y temperatura', E: 'Electrostática (carga, fuerza, campo)', C: 'Circuitos y energía' };
+const FE_MC = [
+    { tm: 'T', t: 'Calor vs temperatura', q: '¿Cuál afirmación es correcta?', o: ['Un cuerpo caliente tiene mucho calor.', 'La temperatura se relaciona con la energía cinética promedio de las partículas.', 'El calor fluye del cuerpo con más energía interna al de menos.', 'En equilibrio térmico dos cuerpos tienen la misma cantidad de calor.'], a: 1,
+      err: ['cree que los cuerpos "tienen" calor', '', 'confunde energía interna con temperatura como criterio del flujo de calor', 'cree que el equilibrio iguala el "calor" y no la temperatura'] },
+    { tm: 'T', t: 'Piscina vs taza', q: 'Una piscina a 25 °C y una taza de té a 80 °C:', o: ['La taza tiene más energía interna.', 'La piscina tiene mayor temperatura.', 'La piscina tiene más energía interna y la taza mayor temperatura.', 'Ambas tienen igual energía interna.'], a: 2,
+      err: ['confunde temperatura con energía interna', 'lee mal los datos', '', 'no ve que la energía interna depende de la masa'] },
+    { tm: 'T', t: 'Variación en K y °F', q: 'La temperatura de un cuerpo sube 20 °C. Su aumento en K y en °F es:', o: ['20 K y 36 °F', '293 K y 68 °F', '20 K y 68 °F', '293 K y 36 °F'], a: 0,
+      err: ['', 'usa las fórmulas de temperatura en una variación (suma 273 y 32)', 'suma 32 en una variación', 'suma 273 en una variación'] },
+    { tm: 'T', t: 'Celsius = Fahrenheit', q: '¿A qué temperatura un termómetro Celsius y uno Fahrenheit marcan el mismo número?', o: ['0', '32', '−40', '−273'], a: 2,
+      err: ['no igualó las fórmulas', 'no igualó las fórmulas', '', 'confunde con el cero absoluto'] },
+    { tm: 'T', t: 'Escala Y', q: 'En la escala Y el hielo se funde a −10 °Y y el agua hierve a 140 °Y. 60 °C equivalen a:', o: ['50 °Y', '70 °Y', '80 °Y', '90 °Y'], a: 2,
+      err: ['restó el desplazamiento en vez de sumarlo bien', 'no multiplicó por 1,5 la parte proporcional', '', 'error de proporción en la escala'] },
+    { tm: 'T', t: 'Agua vs aceite', q: 'Masas iguales de agua (c = 1) y aceite (c = 0,5) reciben el mismo calor. Si el agua sube 10 °C, el aceite sube:', o: ['5 °C', '10 °C', '20 °C', '40 °C'], a: 2,
+      err: ['invirtió la relación con el calor específico', 'cree que el mismo calor da el mismo aumento', '', 'error de proporción'] },
+    { tm: 'T', t: 'Mezcla de agua', q: 'Se mezclan 100 g de agua a 90 °C con 300 g de agua a 10 °C. La temperatura final es:', o: ['50 °C', '30 °C', '40 °C', '100 °C'], a: 1,
+      err: ['promedió sin ponderar por las masas', '', 'error en el promedio ponderado', 'sumó temperaturas'] },
+    { tm: 'T', t: 'Fundir hielo', q: 'El calor necesario para fundir 20 g de hielo que ya está a 0 °C es:', o: ['80 cal', '100 cal', '1600 cal', '10 800 cal'], a: 2,
+      err: ['no multiplicó por la masa', 'sumó en vez de multiplicar', '', 'usó el calor latente de vaporización'] },
+    { tm: 'T', t: 'Tramo horizontal', q: 'Durante un tramo horizontal de una curva de calentamiento:', o: ['la sustancia no recibe calor.', 'el calor se usa para cambiar de estado y la temperatura no cambia.', 'la temperatura sube lentamente.', 'la sustancia se enfría.'], a: 1,
+      err: ['cree que sin cambio de temperatura no hay calor', '', 'no lee que el tramo es horizontal', 'interpreta mal el gráfico'] },
+    { tm: 'T', t: 'Baldosa vs alfombra', q: 'Una baldosa y una alfombra están en la misma pieza. La baldosa se siente más fría porque:', o: ['está a menor temperatura.', 'tiene más frío acumulado.', 'irradia frío.', 'conduce mejor el calor y lo saca más rápido del pie.'], a: 3,
+      err: ['confunde sensación térmica con temperatura', 'cree que el "frío" es algo que se acumula', 'cree que el frío se transmite', ''] },
+    { tm: 'T', t: 'Vacío del termo', q: 'La capa de vacío en las paredes de un termo reduce principalmente:', o: ['la conducción y la convección.', 'solo la radiación.', 'solo la convección.', 'las tres formas por igual.'], a: 0,
+      err: ['', 'cree que el vacío frena la radiación (es al revés: la radiación pasa por el vacío)', 'olvida la conducción', 'olvida que la radiación viaja en el vacío'] },
+    { tm: 'T', t: 'Convección en sólidos', q: '¿Por qué la convección no ocurre en los sólidos?', o: ['Porque los sólidos no tienen energía interna.', 'Porque los sólidos no se dilatan.', 'Porque los sólidos son aislantes.', 'Porque sus partículas no pueden desplazarse de un lugar a otro.'], a: 3,
+      err: ['confusión de conceptos', 'confusión de conceptos', 'confunde convección con conducción', ''] },
+    { tm: 'T', t: 'Lagos que se congelan', q: 'Los lagos se congelan de arriba hacia abajo porque:', o: ['el agua tiene su máxima densidad a 4 °C y el hielo flota.', 'el aire es más frío que el agua.', 'el fondo recibe radiación del Sol.', 'el hielo es más denso que el agua.'], a: 0,
+      err: ['', 'explicación incompleta: no usa la anomalía del agua', 'explicación inventada', 'al revés: el hielo es menos denso'] },
+    { tm: 'T', t: 'Brisa de día', q: 'Durante un día soleado en la costa, la brisa sopla:', o: ['de la tierra al mar, porque el mar se calienta más.', 'del mar a la tierra, porque el agua tiene menor calor específico.', 'del mar a la tierra, porque la tierra se calienta más y su aire sube.', 'no hay brisa durante el día.'], a: 2,
+      err: ['cree que el mar se calienta más que la tierra', 'dirección bien pero el agua tiene MAYOR calor específico', '', 'no conoce la brisa marina'] },
+    { tm: 'E', t: 'Vidrio con seda', q: 'Una barra de vidrio frotada con seda queda positiva porque:', o: ['el vidrio perdió electrones.', 'la seda le pasó protones.', 'el vidrio ganó electrones.', 'el vidrio perdió neutrones.'], a: 0,
+      err: ['', 'cree que se mueven los protones', 'invierte el signo de ganar electrones', 'confunde partículas'] },
+    { tm: 'E', t: 'Contacto +10 y −4', q: 'Dos esferas idénticas con +10 μC y −4 μC se tocan y se separan. Cada una queda con:', o: ['+7 μC', '+6 μC', '+3 μC', '−3 μC'], a: 2,
+      err: ['sumó sin el signo (10 + 4)/2', 'no dividió entre las dos esferas', '', 'error de signo'] },
+    { tm: 'E', t: 'Inducción con tierra', q: 'Una barra negativa se acerca a una esfera metálica neutra; la esfera se conecta a tierra, se desconecta la tierra y luego se aleja la barra. La esfera queda:', o: ['negativa.', 'neutra.', 'con la mitad de la carga de la barra.', 'positiva.'], a: 3,
+      err: ['confunde inducción con contacto (mismo signo)', 'no ve que la tierra se llevó electrones', 'confunde con contacto entre esferas', ''] },
+    { tm: 'E', t: 'Papelitos', q: 'Una peineta cargada atrae papelitos neutros. Esto se explica por:', o: ['contacto.', 'frotamiento.', 'polarización.', 'conducción térmica.'], a: 2,
+      err: ['no hay contacto', 'los papelitos no se frotan', '', 'mezcla calor con electricidad'] },
+    { tm: 'E', t: 'Prueba de carga', q: '¿Cuál de estas observaciones demuestra que un objeto está cargado?', o: ['Atrae a un papelito.', 'Atrae a una esfera metálica neutra.', 'Repele a una barra cargada.', 'Es de plástico.'], a: 2,
+      err: ['cree que la atracción prueba carga (los neutros también se atraen)', 'cree que la atracción prueba carga', '', 'confunde material con carga'] },
+    { tm: 'E', t: 'Distancia a la mitad', q: 'Si la distancia entre dos cargas se reduce a la mitad, la fuerza:', o: ['se reduce a la mitad.', 'se duplica.', 'se cuadruplica.', 'se reduce a la cuarta parte.'], a: 2,
+      err: ['cree que F es proporcional a d', 'olvida el cuadrado de la distancia', '', 'invirtió la relación'] },
+    { tm: 'E', t: 'Cargas ×2 y distancia ×2', q: 'Si ambas cargas se duplican y la distancia se duplica, la fuerza:', o: ['se cuadruplica.', 'se duplica.', 'queda igual.', 'se reduce a la mitad.'], a: 2,
+      err: ['olvidó el efecto de la distancia', 'olvida el cuadrado de la distancia', '', 'error de proporción'] },
+    { tm: 'E', t: 'Electrón en un campo', q: 'Un electrón está en un campo eléctrico que apunta hacia la derecha. La fuerza sobre él:', o: ['apunta a la derecha.', 'apunta a la izquierda.', 'es cero.', 'apunta hacia arriba.'], a: 1,
+      err: ['olvida que la carga negativa va contra el campo', '', 'cree que un campo no actúa sobre electrones', 'no sabe la dirección de la fuerza eléctrica'] },
+    { tm: 'E', t: 'Líneas de campo', q: 'Las líneas de campo eléctrico:', o: ['salen de las cargas negativas.', 'se cruzan donde el campo es intenso.', 'están más juntas donde el campo es más intenso.', 'solo existen si hay una carga de prueba.'], a: 2,
+      err: ['invierte la convención (salen de las positivas)', 'las líneas nunca se cruzan', '', 'cree que el campo necesita carga de prueba'] },
+    { tm: 'C', t: 'Paralelo 6 y 12 Ω', q: 'Dos resistencias de 6 Ω y 12 Ω en paralelo se conectan a 12 V. La corriente total es:', o: ['0,67 A', '1 A', '2 A', '3 A'], a: 3,
+      err: ['las sumó como si estuvieran en serie', 'usó solo la de 12 Ω', 'usó solo la de 6 Ω', ''] },
+    { tm: 'C', t: 'Serie: una se quema', q: 'Tres ampolletas iguales están en serie. Si una se quema:', o: ['las otras brillan más.', 'las otras siguen igual.', 'las otras se apagan.', 'solo se apaga la siguiente.'], a: 2,
+      err: ['no ve que se abre el único camino', 'confunde serie con paralelo', '', 'cree que la corriente "se gasta" en orden'] },
+    { tm: 'C', t: 'Más ampolletas en paralelo', q: 'Al conectar más ampolletas en paralelo a una misma pila, la corriente total que entrega la pila:', o: ['disminuye.', 'aumenta.', 'no cambia.', 'se hace cero.'], a: 1,
+      err: ['cree que la R equivalente aumenta en paralelo', '', 'no considera que baja la R equivalente', 'confusión'] },
+    { tm: 'C', t: 'Corriente del hervidor', q: 'Un hervidor de 2200 W conectado a 220 V usa una corriente de:', o: ['0,1 A', '10 A', '220 A', '2420 A'], a: 1,
+      err: ['dividió al revés (V/P)', '', 'confunde voltaje con corriente', 'sumó potencia y voltaje'] },
+    { tm: 'C', t: 'Costo de la estufa', q: 'Una estufa de 1500 W se usa 4 horas. Si el kWh cuesta $200, el costo es:', o: ['$300', '$1200', '$6000', '$1 200 000'], a: 1,
+      err: ['no multiplicó por las horas', '', 'no multiplicó por el precio sino que dejó W·h', 'no pasó los W a kW'] },
+];
+const FE_DES = [
+    { tm: 'T', t: 'Aluminio en agua', pts: 4, q: 'Se echan 100 g de aluminio (c = 0,22) a 100 °C en 300 g de agua a 20 °C. Calcula la temperatura de equilibrio y comprueba que tiene sentido.',
+      partes: [N('Temperatura de equilibrio', 25.5, '°C', 0.3), T('Desarrollo y comprobación')],
+      sol: '100·0,22·(100 − T<sub>e</sub>) = 300·(T<sub>e</sub> − 20) → 2200 − 22T<sub>e</sub> = 300T<sub>e</sub> − 6000 → 8200 = 322T<sub>e</sub> → <b>T<sub>e</sub> ≈ 25,5 °C</b>. Está entre 20 y 100, muy cerca de 20 porque el agua tiene m·c = 300 y el aluminio solo 22.' },
+    { tm: 'T', t: 'Hielo a agua 50 °C', pts: 4, q: '¿Cuánto calor se necesita para transformar 40 g de hielo a −10 °C en agua a 50 °C? Calcula cada tramo.',
+      partes: [N('Tramo 1: hielo de −10 a 0 °C', 200, 'cal'), N('Tramo 2: fusión', 3200, 'cal'), N('Tramo 3: agua de 0 a 50 °C', 2000, 'cal'), N('Total', 5400, 'cal'), T('Describe la curva de calentamiento (qué tramos tiene y cuál es horizontal)')],
+      sol: '40·0,5·10 = <b>200 cal</b>; 40·80 = <b>3200 cal</b>; 40·1·50 = <b>2000 cal</b>. Total <b>5400 cal</b>. Curva: tramo inclinado de −10 a 0 °C (hielo), tramo horizontal a 0 °C (fusión, el más largo), tramo inclinado de 0 a 50 °C (agua, menos empinado que el del hielo porque el agua tiene más c).' },
+    { tm: 'C', t: 'Circuito mixto 30 V', pts: 4, q: 'En el circuito, calcula R<sub>eq</sub>, la corriente total, el voltaje y la corriente en cada resistencia, y la potencia total.', fig: svgCircuito({ bat: '30 V', e1: 'R₁ = 4 Ω', e2: 'R₂ = 10 Ω', e3: 'R₃ = 15 Ω' }),
+      partes: [N('R<sub>eq</sub>', 10, 'Ω'), N('Corriente total', 3, 'A'), N('V<sub>1</sub>', 12, 'V'), N('V del paralelo', 18, 'V'), N('I<sub>2</sub>', 1.8, 'A', 0.02), N('I<sub>3</sub>', 1.2, 'A', 0.02), N('Potencia total', 90, 'W')],
+      sol: 'Paralelo: 10·15/25 = 6 Ω. R<sub>eq</sub> = 4 + 6 = <b>10 Ω</b>. I = 30/10 = <b>3 A</b>. V<sub>1</sub> = 12 V; V<sub>23</sub> = 18 V. I<sub>2</sub> = 18/10 = 1,8 A; I<sub>3</sub> = 18/15 = 1,2 A (suman 3 ✓). P = 30·3 = <b>90 W</b>.' },
+    { tm: 'E', t: 'Equilibrio entre dos cargas', pts: 4, q: 'Una carga de +16 μC está en x = 0 y otra de +4 μC en x = 6 m. (a) ¿Dónde debe ponerse una tercera carga para que la fuerza neta sobre ella sea cero? (b) Calcula la fuerza entre las dos cargas originales.',
+      partes: [N('(a) Posición x', 4, 'm', 0.02), N('(b) Fuerza entre las cargas', 0.016, 'N', 0.0005), T('Desarrollo')],
+      sol: '(a) Entre ambas, más cerca de la de 4: 16/x² = 4/(6 − x)² → 4/x = 2/(6 − x) → 24 − 4x = 2x → <b>x = 4 m</b>. (b) F = 0,009·16·4/36 = 0,009·64/36 = <b>0,016 N</b>, repulsiva.' },
+    { tm: 'E', t: 'Electroscopio positivo por inducción', pts: 4, papa: true, q: 'Explica paso a paso cómo cargar <b>positivamente</b> un electroscopio usando una barra <b>negativa</b> sin tocarlo. En cada paso indica qué partículas se mueven y qué pasa con las láminas.',
+      partes: [T('Pasos')],
+      sol: '(1) Se acerca la barra negativa: repele electrones hacia las láminas, que quedan negativas y se abren. (2) Se toca la esfera con el dedo (tierra) con la barra cerca: los electrones repelidos <b>se van a tierra</b>; las láminas se cierran. (3) Se retira el dedo con la barra todavía cerca. (4) Se aleja la barra: queda <b>positivo</b> y las láminas se abren y quedan abiertas.' },
+];
+
+// ── Estado (localStorage + plataforma) ──────────────────────
+const FG_KEY = 'santi-fisica-global-v1';
+let fgState = (() => { try { return JSON.parse(localStorage.getItem(FG_KEY)) || null; } catch (e) { return null; } })()
+    || { ts: 0, guia: {}, enviadas: {}, ensayo: null };
+let fgSec = 's1';
+
+function fgSave() {
+    fgState.ts = Date.now();
+    try { localStorage.setItem(FG_KEY, JSON.stringify(fgState)); } catch (e) {}
+    SantiPlataforma.guardar(() => ({ fisica: fgState }));
+}
+
+function crearPuentePlataforma(app, aplicar) {
+    let version = 0, listo = false, enVuelo = null, pendiente = null, temporizador = null;
+    function iniciar() {
+        fetch('/api/app/' + app, { credentials: 'include' })
+            .then(r => r.ok ? r.json() : null)
+            .then(j => { if (!j) return; version = j.version || 0; listo = true; if (j.datos != null) aplicar(j.datos); })
+            .catch(() => {});
+    }
+    function _enviar(obtener) {
+        enVuelo = fetch('/api/app/' + app, {
+            method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ datos: obtener(), version })
+        }).then(async r => {
+            if (r.status === 409) { const j = await r.json(); version = j.version; if (j.datos != null) aplicar(j.datos); return; }
+            if (r.ok) { const j = await r.json(); version = j.version; }
+        }).catch(() => {}).finally(() => { enVuelo = null; if (pendiente) { const p = pendiente; pendiente = null; guardar(p); } });
+    }
+    function guardar(obtener) {
+        if (!listo) return;
+        if (enVuelo) { pendiente = obtener; return; }
+        clearTimeout(temporizador);
+        temporizador = setTimeout(() => _enviar(obtener), 800);
+    }
+    return { iniciar, guardar };
+}
+const SantiPlataforma = crearPuentePlataforma('santi', datos => {
+    const srv = datos && datos.fisica;
+    if (srv && (srv.ts || 0) > (fgState.ts || 0)) {
+        fgState = srv;
+        try { localStorage.setItem(FG_KEY, JSON.stringify(fgState)); } catch (e) {}
+        if (document.getElementById('screen-fg').classList.contains('active')) fgRender();
+        if (document.getElementById('screen-fe').classList.contains('active')) feRender();
+    }
+});
+
+// ── Utilidades ──────────────────────────────────────────────
+function fgNum(s) {
+    if (s == null) return NaN;
+    s = String(s).trim().replace(/\s/g, '').replace(/^\$/, '').replace(/−/g, '-');
+    if (s === '') return NaN;
+    if (/^[+-]?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');   // 10.000 → 10000
+    s = s.replace(',', '.');
+    return Number(s);
+}
+function fgCheck(p, v) {
+    if (p.t === 'num') {
+        let x = fgNum(v);
+        if (isNaN(x)) return false;
+        if (p.abs) x = Math.abs(x);
+        const tol = p.tol != null ? p.tol : (Math.abs(p.ans) * 0.015 || 0.01);
+        return Math.abs(x - p.ans) <= tol + 1e-9;
+    }
+    if (p.t === 'opt') return v !== '' && v != null && Number(v) === p.ans;
+    return null;
+}
+function fgFmt(x) { return String(x).replace('.', ','); }
+function fgEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function fgPlain(h) { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
+function fgNota(p, P) {
+    const r = p < 0.6 * P ? 1 + 3 * p / (0.6 * P) : 4 + 3 * (p - 0.6 * P) / (0.4 * P);
+    return (Math.round(Math.max(1, Math.min(7, r)) * 10) / 10).toFixed(1).replace('.', ',');
+}
+const FG_EST = { ok: ['Bien', 'var(--green)'], parcial: ['A medias', 'var(--yellow)'], mal: ['Repasar', 'var(--red)'] };
+
+// ── GUÍA ────────────────────────────────────────────────────
+function fgEjState(id) { return fgState.guia[id] || (fgState.guia[id] = { v: [], rev: false, intentos: 0 }); }
+function fgEstado(ej, st) {
+    if (!st.rev) return null;
+    const auto = ej.partes.map((p, i) => fgCheck(p, st.v[i])).filter(x => x !== null);
+    const hasTxt = ej.partes.some(p => p.t === 'txt');
+    let a = null;
+    if (auto.length) { const k = auto.filter(Boolean).length; a = k === auto.length ? 'ok' : k === 0 ? 'mal' : 'parcial'; }
+    if (hasTxt && !st.self) return a === null ? 'pend' : (a === 'ok' ? 'pend' : a);
+    const s = hasTxt ? st.self : null;
+    if (a === null) return s;
+    if (s === null) return a;
+    return a === s ? a : (a === 'mal' && s === 'mal' ? 'mal' : 'parcial');
+}
+function fgSecProgreso(sec) {
+    const r = sec.ej.map(e => fgEstado(e, fgEjState(e.id)));
+    return { hechos: r.filter(x => x && x !== 'pend').length, total: sec.ej.length, ok: r.filter(x => x === 'ok').length };
+}
+
+function openFisicaGuia(sec) {
+    if (sec) fgSec = sec;
+    showScreen('screen-fg');
+    fgRender();
+}
+function fgRender() {
+    document.getElementById('fg-tabs').innerHTML = FG_SECCIONES.map(s => {
+        const p = fgSecProgreso(s);
+        return `<button class="fg-tab ${s.id === fgSec ? 'on' : ''} ${p.hechos === p.total ? 'full' : ''}" onclick="fgSec='${s.id}';fgRender();window.scrollTo(0,0)">
+            <b>${s.corto}</b><small>${p.hechos}/${p.total} hechos</small></button>`;
+    }).join('');
+    const sec = FG_SECCIONES.find(s => s.id === fgSec);
+    const p = fgSecProgreso(sec);
+    document.getElementById('fg-body').innerHTML = `
+        <details class="fg-repaso" ${p.hechos === 0 ? 'open' : ''}><summary>Repaso: ${sec.nombre} (léelo antes de empezar)</summary>
+            <div class="fg-repaso-body">${sec.repaso}</div></details>
+        ${sec.ej.map(e => fgEjHTML(e)).join('')}
+        <div class="fg-send">
+            <b>Avance de esta sección:</b> ${p.hechos} de ${p.total} ejercicios revisados · ${p.ok} bien.
+            <div class="fg-btns"><button class="fg-btn" onclick="fgEnviarSeccion('${sec.id}')">Enviar avance al papá</button>
+            ${FG_SECCIONES.findIndex(s => s.id === sec.id) < FG_SECCIONES.length - 1 ? `<button class="fg-btn sec" onclick="fgSec='${FG_SECCIONES[FG_SECCIONES.findIndex(s => s.id === sec.id) + 1].id}';fgRender();window.scrollTo(0,0)">Siguiente sección →</button>` : `<button class="fg-btn sec" onclick="openFisicaEnsayo()">Ir al ensayo →</button>`}</div>
+            <div class="st" id="fg-send-st">${fgState.enviadas[sec.id] ? 'Último envío: ' + new Date(fgState.enviadas[sec.id]).toLocaleString('es-CL') : 'Se envía solo cuando terminas todos los ejercicios de la sección.'}</div>
+        </div>`;
+}
+function fgEjHTML(e) {
+    const st = fgEjState(e.id);
+    const est = fgEstado(e, st);
+    const hasTxt = e.partes.some(p => p.t === 'txt');
+    const dis = st.rev ? 'disabled' : '';
+    const partes = e.partes.map((p, i) => {
+        const v = st.v[i] == null ? '' : st.v[i];
+        const ck = st.rev ? fgCheck(p, v) : null;
+        const cls = ck === null ? '' : ck ? 'ok' : 'mal';
+        const mark = ck === null ? '' : `<span class="fg-mark ${cls}">${ck ? '✓' : '✗ ' + (p.t === 'num' ? 'era ' + fgFmt(p.ans) : 'era «' + p.opts[p.ans] + '»')}</span>`;
+        if (p.t === 'num') return `<div class="fg-parte"><label>${p.label}:</label><input type="text" inputmode="decimal" class="${cls}" value="${fgEsc(v)}" ${dis}
+            oninput="fgSet('${e.id}',${i},this.value)" onkeydown="if(event.key==='Enter')fgRevisar('${e.id}')"><span class="fg-u">${p.u || ''}</span>${mark}</div>`;
+        if (p.t === 'opt') return `<div class="fg-parte"><label>${p.label}:</label><select class="${cls}" ${dis} onchange="fgSet('${e.id}',${i},this.value)">
+            <option value="">— elige —</option>${p.opts.map((o, k) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${o}</option>`).join('')}</select>${mark}</div>`;
+        return `<div class="fg-parte txt"><label>${p.label}:</label><textarea ${dis} oninput="fgSet('${e.id}',${i},this.value)" placeholder="Escribe con tus palabras…">${fgEsc(v)}</textarea></div>`;
+    }).join('');
+    const estHTML = est && est !== 'pend' ? `<span class="fg-est" style="color:${FG_EST[est][1]}">${FG_EST[est][0]}</span>` : (est === 'pend' ? '<span class="fg-est" style="color:var(--text-dim)">Autoevalúate ↓</span>' : '');
+    const self = st.rev && hasTxt ? `<div class="fg-self">Compara lo que escribiste con la pauta. ¿Cómo te fue en la explicación?<br>
+        ${[['ok', 'La tenía bien'], ['parcial', 'Me faltó algo'], ['mal', 'La tenía mal']].map(([k, l]) => `<button class="fg-btn sec ${st.self === k ? 'sel' : ''}" onclick="fgSelf('${e.id}','${k}')">${l}</button>`).join('')}</div>` : '';
+    return `<div class="fg-ej ${est && est !== 'pend' ? est : ''}" id="fg-${e.id}">
+        <div class="fg-ej-head"><span class="fg-id">${e.id}</span><span class="fg-niv ${e.n === 3 ? 'n3' : ''}">${['', 'Directo', 'De prueba', 'Desafío'][e.n]}</span>${estHTML}</div>
+        <div class="fg-q">${e.q}</div>${e.fig || ''}
+        <div class="fg-partes">${partes}</div>
+        <div class="fg-btns">${st.rev ? `<button class="fg-btn sec" onclick="fgReintentar('${e.id}')">Intentar de nuevo</button>` : `<button class="fg-btn" onclick="fgRevisar('${e.id}')">Revisar</button>`}</div>
+        <div class="fg-sol ${st.rev ? 'show' : ''}"><b class="t">Pauta: </b>${e.sol}</div>${self}</div>`;
+}
+function fgFind(id) { for (const s of FG_SECCIONES) { const e = s.ej.find(x => x.id === id); if (e) return [s, e]; } return [null, null]; }
+function fgSet(id, i, v) { const st = fgEjState(id); st.v[i] = v; fgSave(); }
+function fgRerenderEj(id) {
+    const [, e] = fgFind(id);
+    const el = document.getElementById('fg-' + id);
+    if (el) el.outerHTML = fgEjHTML(e);
+    const y = window.scrollY; fgRenderTabsOnly(); window.scrollTo(0, y);
+}
+function fgRenderTabsOnly() {
+    document.getElementById('fg-tabs').innerHTML = FG_SECCIONES.map(s => {
+        const p = fgSecProgreso(s);
+        return `<button class="fg-tab ${s.id === fgSec ? 'on' : ''} ${p.hechos === p.total ? 'full' : ''}" onclick="fgSec='${s.id}';fgRender();window.scrollTo(0,0)">
+            <b>${s.corto}</b><small>${p.hechos}/${p.total} hechos</small></button>`;
+    }).join('');
+}
+function fgRevisar(id) {
+    const [sec, e] = fgFind(id);
+    const st = fgEjState(id);
+    const vacias = e.partes.filter((p, i) => p.t !== 'txt' && (st.v[i] == null || String(st.v[i]).trim() === '')).length;
+    const txtVacio = e.partes.some((p, i) => p.t === 'txt' && (!st.v[i] || st.v[i].trim().length < 5));
+    if ((vacias || txtVacio) && !confirm('Te faltan respuestas en este ejercicio. ¿Revisar igual?')) return;
+    st.rev = true; st.intentos = (st.intentos || 0) + 1;
+    if (!st.primer) st.primerV = [...st.v];
+    fgAfterChange(sec, e, st);
+}
+function fgSelf(id, k) { const [sec, e] = fgFind(id); const st = fgEjState(id); st.self = k; fgAfterChange(sec, e, st); }
+function fgAfterChange(sec, e, st) {
+    const est = fgEstado(e, st);
+    if (est && est !== 'pend' && !st.primer) st.primer = est;
+    fgSave();
+    fgRerenderEj(e.id);
+    const p = fgSecProgreso(sec);
+    if (p.hechos === p.total && !fgState.enviadas[sec.id]) fgEnviarSeccion(sec.id);
+}
+function fgReintentar(id) {
+    const st = fgEjState(id);
+    st.rev = false; st.self = null;
+    fgSave(); fgRerenderEj(id);
+}
+function fgResumenResp(e, vals) {
+    return e.partes.map((p, i) => {
+        const v = vals[i];
+        if (p.t === 'num') return (v == null || v === '' ? '—' : v);
+        if (p.t === 'opt') return (v == null || v === '' ? '—' : p.opts[v]);
+        return null;
+    }).filter(x => x !== null).join(' · ');
+}
+function fgResumenCorrecta(e) {
+    return e.partes.map(p => p.t === 'num' ? fgFmt(p.ans) : p.t === 'opt' ? p.opts[p.ans] : null).filter(x => x !== null).join(' · ') || '(explicación)';
+}
+function fgEnviarSeccion(secId) {
+    const sec = FG_SECCIONES.find(s => s.id === secId);
+    const det = sec.ej.map((e, k) => {
+        const st = fgEjState(e.id);
+        const est = st.primer || fgEstado(e, st);
+        const txt = e.partes.map((p, i) => p.t === 'txt' ? (st.v[i] || '') : null).filter(x => x !== null).join(' | ');
+        return { n: k + 1, eje: sec.id, titulo: e.id + ' ' + e.t, elegida: st.rev || st.primer ? (fgResumenResp(e, st.primerV || st.v) || '(solo explicación)') : null,
+            correcta: fgResumenCorrecta(e), ok: est === 'ok', blanco: !st.rev && !st.primer,
+            error: est === 'parcial' ? 'a medias' + (st.self ? ' (se autoevaluó: ' + FG_EST[st.self][0].toLowerCase() + ')' : '') : est === 'mal' ? 'mal al primer intento' : null,
+            intentos: st.intentos || 0, texto: txt.slice(0, 400) };
+    });
+    const r = { prueba: 'fisica-guia-' + sec.id, titulo: 'Guía Física · ' + sec.nombre, correctas: det.filter(d => d.ok).length, total: det.length,
+        nota: fgNota(det.filter(d => d.ok).length, det.length), porEje: { [sec.id]: { nombre: sec.nombre, correctas: det.filter(d => d.ok).length, total: det.length } }, detalle: det };
+    const el = document.getElementById('fg-send-st');
+    if (el) { el.className = 'st'; el.textContent = 'Enviando al papá…'; }
+    fetch('/api/app/santi/resultado', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(r) })
+        .then(x => {
+            if (!x.ok) throw new Error(x.status);
+            fgState.enviadas[sec.id] = Date.now(); fgSave();
+            const e2 = document.getElementById('fg-send-st'); if (e2) { e2.className = 'st ok'; e2.textContent = '✓ Avance enviado al papá'; }
+        }).catch(() => {
+            const e2 = document.getElementById('fg-send-st');
+            if (e2) { e2.className = 'st fail'; e2.innerHTML = 'No se pudo enviar. Abre la app desde <b>familia.quantumcelc.cl</b> con tu sesión y vuelve a intentar.'; }
+        });
+}
+
+// ── ENSAYO ──────────────────────────────────────────────────
+const FE_MIN = 90;
+let feTimer = null;
+function feS() { return fgState.ensayo; }
+function openFisicaEnsayo() { showScreen('screen-fe'); feRender(); }
+function feRender() {
+    clearInterval(feTimer);
+    const s = feS(), body = document.getElementById('fe-body');
+    if (!s) {
+        body.innerHTML = `<div class="fe-intro">
+            <p>Este ensayo es como la prueba de verdad. Hazlo <b>el jueves 10</b>, después de terminar la guía.</p>
+            <ul><li><b>90 minutos</b>, sin mirar la guía ni el cuaderno. Ten a mano lápiz, papel y calculadora.</li>
+            <li><b>Parte I:</b> 28 preguntas de alternativas (1 punto cada una).</li>
+            <li><b>Parte II:</b> 5 de desarrollo (4 puntos cada una). Escribe los resultados en las casillas y el desarrollo en el recuadro. La última la corrige el papá.</li>
+            <li>Datos: calores específicos (agua 1 · hielo 0,5 · aluminio 0,22 · hierro 0,11 · cobre 0,09), L<sub>f</sub> = 80 cal/g, L<sub>v</sub> = 540 cal/g, F = 0,009·q₁·q₂/d² (μC y metros).</li>
+            <li>Puedes cerrar y seguir después: tus respuestas se guardan. Al entregar, el resultado le llega al papá.</li></ul>
+            <button class="fg-btn big" onclick="feEmpezar()">Comenzar ensayo</button></div>`;
+        return;
+    }
+    const done = s.entregada, R = s.resultado;
+    let h = '';
+    if (done) {
+        h += `<div class="fe-res"><div class="big">${R.puntos_txt} de ${R.total_auto} puntos · nota ${R.nota}</div>
+            <div style="color:var(--text-dim);font-size:.85rem;margin:4px 0 12px">Alternativas: ${R.mc_ok}/28 · Desarrollo (corregido solo): ${R.des_txt}/16 · La pregunta E33 la corrige el papá.</div>
+            ${Object.entries(R.porEje).map(([k, v]) => `<div class="eje"><span>${v.nombre}</span><span class="bar"><i style="width:${Math.round(100 * v.correctas / v.total)}%"></i></span><span>${v.correctas}/${v.total}</span></div>`).join('')}
+            <div class="st" id="fe-send-st" style="margin-top:12px;font-size:.88rem">${s.enviado ? '<span style="color:var(--green)">✓ Resultado enviado al papá</span>' : ''}</div>
+            <div class="fg-btns"><button class="fg-btn sec" onclick="feReiniciar()">Borrar y hacer de nuevo</button><button class="fg-btn sec" onclick="openFisicaGuia()">Volver a la guía</button></div></div>
+            <p style="font-size:.88rem;color:var(--text-dim);margin-bottom:6px">Abajo está la corrección. Lee la explicación de cada una que te salió mal y repasa ese tema en la guía.</p>`;
+    } else {
+        h += `<div class="fe-bar"><span class="tm" id="fe-tm"></span><span class="cnt" id="fe-cnt"></span><button class="fg-btn" onclick="feEntregar()">Entregar</button></div>`;
+    }
+    h += `<h3 class="fe-h">Parte I · Selección múltiple</h3>`;
+    FE_MC.forEach((q, k) => {
+        const a = s.mc[k];
+        h += `<div class="fg-ej ${done ? (a === q.a ? 'ok' : 'mal') : ''}"><div class="fg-ej-head"><span class="fg-id">E${k + 1}</span>${done ? `<span class="fg-est" style="color:${a === q.a ? 'var(--green)' : 'var(--red)'}">${a === q.a ? 'Correcta' : a == null ? 'En blanco' : 'Incorrecta'}</span>` : ''}</div>
+            <div class="fg-q">${q.q}</div><div class="fe-opts">${q.o.map((o, i) => {
+                let c = !done ? (a === i ? 'sel' : '') : (i === q.a ? 'correct' : a === i ? 'wrong' : '');
+                return `<button class="fe-opt ${c}" ${done ? 'disabled' : ''} onclick="feMC(${k},${i})"><span class="l">${'ABCD'[i]}</span><span>${o}</span></button>`;
+            }).join('')}</div>${done && a !== q.a ? `<div class="fe-exp">${a != null && q.err[a] ? 'Error típico: ' + q.err[a] + '. ' : ''}Correcta: ${'ABCD'[q.a]}.</div>` : ''}</div>`;
+    });
+    h += `<h3 class="fe-h">Parte II · Desarrollo (muestra todos los pasos)</h3>`;
+    FE_DES.forEach((q, k) => {
+        const id = 'E' + (29 + k), v = s.des[k] || [];
+        const pr = done ? R.des[k] : null;
+        h += `<div class="fg-ej ${done && !q.papa ? (pr.frac === 1 ? 'ok' : pr.frac === 0 ? 'mal' : 'parcial') : ''}"><div class="fg-ej-head"><span class="fg-id">${id}</span><span class="fg-niv">${q.pts} puntos</span>
+            ${done ? `<span class="fg-est">${q.papa ? 'La corrige el papá' : fgFmt(Math.round(pr.pts * 10) / 10) + ' / ' + q.pts + ' pts'}</span>` : ''}</div>
+            <div class="fg-q">${q.q}</div>${q.fig || ''}<div class="fg-partes">${q.partes.map((p, i) => {
+                const val = v[i] == null ? '' : v[i];
+                if (p.t === 'num') {
+                    const ck = done ? fgCheck(p, val) : null;
+                    return `<div class="fg-parte"><label>${p.label}:</label><input type="text" inputmode="decimal" class="${ck === null ? '' : ck ? 'ok' : 'mal'}" value="${fgEsc(val)}" ${done ? 'disabled' : ''} oninput="feDes(${k},${i},this.value)"><span class="fg-u">${p.u || ''}</span>${done ? `<span class="fg-mark ${ck ? 'ok' : 'mal'}">${ck ? '✓' : '✗ era ' + fgFmt(p.ans)}</span>` : ''}</div>`;
+                }
+                return `<div class="fg-parte txt"><label>${p.label}:</label><textarea ${done ? 'disabled' : ''} oninput="feDes(${k},${i},this.value)">${fgEsc(val)}</textarea></div>`;
+            }).join('')}</div>${done ? `<div class="fg-sol show"><b class="t">Pauta: </b>${q.sol}</div>` : ''}</div>`;
+    });
+    if (!done) h += `<div class="fg-btns" style="margin:10px 0 40px"><button class="fg-btn big" onclick="feEntregar()">Entregar ensayo</button></div>`;
+    body.innerHTML = h;
+    if (!done) { feTick(); feTimer = setInterval(feTick, 1000); }
+}
+function feEmpezar() {
+    fgState.ensayo = { start: Date.now(), mc: Array(FE_MC.length).fill(null), des: FE_DES.map(() => []), entregada: false };
+    fgSave(); feRender(); window.scrollTo(0, 0);
+}
+function feTick() {
+    const s = feS(); if (!s || s.entregada) return;
+    const el = document.getElementById('fe-tm'); if (!el) { clearInterval(feTimer); return; }
+    const sec = Math.floor((Date.now() - s.start) / 1000), m = Math.floor(sec / 60), ss = sec % 60;
+    el.textContent = `⏱ ${m}:${String(ss).padStart(2, '0')} / ${FE_MIN}:00`;
+    el.className = 'tm' + (m >= FE_MIN ? ' late' : '');
+    const resp = s.mc.filter(x => x != null).length + s.des.filter((d, k) => FE_DES[k].partes.some((p, i) => d[i] && String(d[i]).trim())).length;
+    document.getElementById('fe-cnt').textContent = `${resp} de ${FE_MC.length + FE_DES.length} respondidas`;
+}
+function feMC(k, i) { const s = feS(); if (s.entregada) return; s.mc[k] = i; fgSave(); const y = window.scrollY; feRender(); window.scrollTo(0, y); }
+function feDes(k, i, v) { const s = feS(); if (s.entregada) return; s.des[k][i] = v; fgSave(); feTick(); }
+function feAnalizar() {
+    const s = feS();
+    const det = [], porEje = {};
+    Object.entries(FE_TEMAS).forEach(([k, n]) => porEje[k] = { nombre: n, correctas: 0, total: 0 });
+    let mcOk = 0;
+    FE_MC.forEach((q, k) => {
+        const a = s.mc[k], ok = a === q.a;
+        if (ok) mcOk++;
+        porEje[q.tm].total++; if (ok) porEje[q.tm].correctas++;
+        det.push({ n: k + 1, eje: q.tm, titulo: q.t, elegida: a == null ? null : 'ABCD'[a], correcta: 'ABCD'[q.a], ok, blanco: a == null, error: a != null && !ok ? q.err[a] : null });
+    });
+    let desPts = 0; const des = [];
+    FE_DES.forEach((q, k) => {
+        const v = s.des[k] || [];
+        const nums = q.partes.map((p, i) => [p, i]).filter(([p]) => p.t === 'num');
+        const okN = nums.filter(([p, i]) => fgCheck(p, v[i])).length;
+        const frac = q.papa ? null : okN / nums.length;
+        const pts = q.papa ? 0 : q.pts * frac;
+        desPts += pts;
+        des.push({ pts, frac });
+        const txt = q.partes.map((p, i) => p.t === 'txt' ? (v[i] || '') : null).filter(x => x !== null).join(' | ');
+        if (!q.papa) { porEje[q.tm].total++; if (frac === 1) porEje[q.tm].correctas++; }
+        det.push({ n: 29 + k, eje: q.tm, titulo: q.t + (q.papa ? ' (corregir a mano)' : ` (${fgFmt(Math.round(pts * 10) / 10)}/${q.pts} pts)`),
+            elegida: (nums.map(([p, i]) => v[i] || '—').join(' · ') || '') + (txt ? ' «' + txt.slice(0, 300) + '»' : ''),
+            correcta: nums.map(([p]) => fgFmt(p.ans)).join(' · ') || '(desarrollo)', ok: q.papa ? !!txt.trim() : frac === 1,
+            blanco: !txt.trim() && nums.every(([p, i]) => !v[i]), error: q.papa ? 'revisar el desarrollo' : frac < 1 ? `${okN}/${nums.length} resultados correctos` : null });
+    });
+    const totalAuto = FE_MC.length + FE_DES.filter(q => !q.papa).reduce((a, q) => a + q.pts, 0);
+    const puntos = mcOk + desPts;
+    return { mc_ok: mcOk, des, des_txt: fgFmt(Math.round(desPts * 10) / 10), puntos, puntos_txt: fgFmt(Math.round(puntos * 10) / 10), total_auto: totalAuto,
+        nota: fgNota(puntos, totalAuto), porEje, detalle: det,
+        duracion_min: Math.round((Date.now() - s.start) / 60000) };
+}
+function feEntregar() {
+    const s = feS();
+    const blancos = s.mc.filter(x => x == null).length;
+    if (!confirm(blancos ? `Tienes ${blancos} alternativas sin responder. ¿Entregar igual?` : '¿Entregar el ensayo? Después no se puede cambiar.')) return;
+    s.entregada = true; s.resultado = feAnalizar(); s.enviado = false;
+    clearInterval(feTimer); fgSave(); feRender(); window.scrollTo(0, 0); feEnviar();
+}
+function feEnviar() {
+    const s = feS(), R = s.resultado;
+    const body = { prueba: 'fisica-ensayo-global', titulo: 'Ensayo Prueba Global de Física (8° básico)', correctas: Math.round(R.puntos), total: R.total_auto,
+        nota: R.nota, porEje: R.porEje, detalle: R.detalle, duracion_min: R.duracion_min, tiempo_activo_min: R.duracion_min,
+        puntos: R.puntos, nota_aclaracion: 'Sobre 44 puntos corregidos solos; E33 (4 pts) la corrige el papá.' };
+    const el = () => document.getElementById('fe-send-st');
+    if (el()) el().innerHTML = 'Enviando resultado al papá…';
+    fetch('/api/app/santi/resultado', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(x => { if (!x.ok) throw new Error(x.status); s.enviado = true; fgSave(); if (el()) el().innerHTML = '<span style="color:var(--green)">✓ Resultado enviado al papá</span>'; })
+        .catch(() => { if (el()) el().innerHTML = '<span style="color:#fca5a5">No se pudo enviar. Abre la app desde <b>familia.quantumcelc.cl</b> con tu sesión.</span> <button class="fg-btn sec" onclick="feEnviar()">Reintentar</button>'; });
+}
+function feReiniciar() {
+    if (!confirm('¿Borrar este ensayo y empezar de nuevo? (El resultado que ya se envió al papá queda guardado.)')) return;
+    fgState.ensayo = null; fgSave(); feRender();
+}
+
+// Enlaces directos: #fisica-guia y #fisica-ensayo
+function fgHash() {
+    if (location.hash === '#fisica-guia') openFisicaGuia();
+    else if (location.hash === '#fisica-ensayo') openFisicaEnsayo();
+}
+SantiPlataforma.iniciar();
+
 // ════════════════════════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════════════════════════
 renderMenu();
+fgHash();
 </script>
 </body>
 </html>
