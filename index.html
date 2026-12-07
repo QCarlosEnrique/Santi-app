@@ -486,6 +486,10 @@
         .fg-tab.on { border-color: var(--cyan); background: var(--cyan-dim); color: var(--text); }
         .fg-tab.full small { color: var(--green); }
         .fg-repaso { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 22px; }
+        .fg-materia { padding-top: 6px; }
+        .fg-materia-h { padding: 14px 20px 4px; font-weight: 700; font-size: 1.05rem; color: var(--cyan); }
+        .fg-materia .fg-repaso-body { font-size: .95rem; line-height: 1.75; }
+        .fg-btn:disabled { opacity: .4; cursor: not-allowed; }
         .fg-repaso > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; color: var(--cyan); list-style: none; }
         .fg-repaso > summary::before { content: '▸ '; }
         .fg-repaso[open] > summary::before { content: '▾ '; }
@@ -534,6 +538,11 @@
         .fg-sol { display: none; margin-top: 14px; background: var(--green-dim); border: 1px solid rgba(16,185,129,.3); border-radius: 8px; padding: 12px 14px; font-size: .88rem; line-height: 1.6; }
         .fg-sol.show { display: block; }
         .fg-sol b.t { color: #6ee7b7; }
+        .fg-corr { margin-top: 14px; border-radius: 8px; padding: 12px 14px; font-size: .88rem; line-height: 1.6; background: var(--surface3); border: 1px solid var(--border2); color: var(--text-dim); }
+        .fg-corr.ok { background: var(--green-dim); border-color: rgba(16,185,129,.35); color: var(--text); }
+        .fg-corr.parcial { background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.4); color: var(--text); }
+        .fg-corr.mal { background: var(--red-dim); border-color: rgba(239,68,68,.35); color: var(--text); }
+        .fg-corr b.t { color: var(--cyan); }
         .fg-self { margin-top: 10px; font-size: .85rem; color: var(--text-dim); }
         .fg-self button { margin: 6px 6px 0 0; }
         .fg-self button.sel { outline: 2px solid var(--cyan); }
@@ -656,7 +665,7 @@
         <div class="page-wrap">
             <div class="breadcrumb">Menu &rsaquo; Física &rsaquo; <span>Guía Prueba Global</span></div>
             <h1 class="page-title">Guía Global de <em style="color:#06b6d4;font-style:normal">Física</em></h1>
-            <p class="page-sub">Prueba global: viernes 11 de diciembre. Primero lee el repaso del tema, después responde cada ejercicio y aprieta <b>Revisar</b>.
+            <p class="page-sub">Prueba global: viernes 11 de diciembre. Cada tema empieza con la materia explicada; cuando terminas de leerla aparecen los ejercicios.
             Los números se escriben sin unidad (usa coma o punto para decimales). Las respuestas se guardan solas.</p>
             <div class="fg-tabs" id="fg-tabs"></div>
             <div id="fg-body"></div>
@@ -1915,7 +1924,7 @@ const FE_DES = [
     { tm: 'E', t: 'Equilibrio entre dos cargas', pts: 4, q: 'Una carga de +16 μC está en x = 0 y otra de +4 μC en x = 6 m. (a) ¿Dónde debe ponerse una tercera carga para que la fuerza neta sobre ella sea cero? (b) Calcula la fuerza entre las dos cargas originales.',
       partes: [N('(a) Posición x', 4, 'm', 0.02), N('(b) Fuerza entre las cargas', 0.016, 'N', 0.0005), T('Desarrollo')],
       sol: '(a) Entre ambas, más cerca de la de 4: 16/x² = 4/(6 − x)² → 4/x = 2/(6 − x) → 24 − 4x = 2x → <b>x = 4 m</b>. (b) F = 0,009·16·4/36 = 0,009·64/36 = <b>0,016 N</b>, repulsiva.' },
-    { tm: 'E', t: 'Electroscopio positivo por inducción', pts: 4, papa: true, q: 'Explica paso a paso cómo cargar <b>positivamente</b> un electroscopio usando una barra <b>negativa</b> sin tocarlo. En cada paso indica qué partículas se mueven y qué pasa con las láminas.',
+    { tm: 'E', t: 'Electroscopio positivo por inducción', pts: 4, ia: true, q: 'Explica paso a paso cómo cargar <b>positivamente</b> un electroscopio usando una barra <b>negativa</b> sin tocarlo. En cada paso indica qué partículas se mueven y qué pasa con las láminas.',
       partes: [T('Pasos')],
       sol: '(1) Se acerca la barra negativa: repele electrones hacia las láminas, que quedan negativas y se abren. (2) Se toca la esfera con el dedo (tierra) con la barra cerca: los electrones repelidos <b>se van a tierra</b>; las láminas se cierran. (3) Se retira el dedo con la barra todavía cerca. (4) Se aleja la barra: queda <b>positivo</b> y las láminas se abren y quedan abiertas.' },
 ];
@@ -2004,8 +2013,9 @@ function fgEstado(ej, st) {
     const hasTxt = ej.partes.some(p => p.t === 'txt');
     let a = null;
     if (auto.length) { const k = auto.filter(Boolean).length; a = k === auto.length ? 'ok' : k === 0 ? 'mal' : 'parcial'; }
-    if (hasTxt && !st.self) return a === null ? 'pend' : (a === 'ok' ? 'pend' : a);
-    const s = hasTxt ? st.self : null;
+    const ia = st.ia && st.ia.nota ? st.ia.nota : null;
+    if (hasTxt && !ia) return 'pend';
+    const s = hasTxt ? ia : null;
     if (a === null) return s;
     if (s === null) return a;
     return a === s ? a : (a === 'mal' && s === 'mal' ? 'mal' : 'parcial');
@@ -2020,16 +2030,60 @@ function openFisicaGuia(sec) {
     showScreen('screen-fg');
     fgRender();
 }
+// La materia va primero: los ejercicios de una sección no aparecen hasta que
+// Santiago llega al final de la explicación y pasó un tiempo mínimo leyéndola.
+let fgLecturaTimer = null, fgLecturaObs = null;
+function fgLeido(id) { return !!(fgState.leido && fgState.leido[id] && fgState.leido[id].fin); }
+function fgMinLectura(sec) {
+    const palabras = fgPlain(sec.repaso).split(/\s+/).length;
+    return Math.max(60, Math.round(palabras / 4));   // ~240 palabras por minuto
+}
+function fgTerminarLectura(id) {
+    const L = fgState.leido[id];
+    if (!L || !L.alFinal || (Date.now() - L.inicio) / 1000 < fgMinLectura(FG_SECCIONES.find(s => s.id === id))) return;
+    L.fin = Date.now(); fgSave(); fgRender(); window.scrollTo(0, 0);
+}
+function fgActivarLectura(sec) {
+    clearInterval(fgLecturaTimer); if (fgLecturaObs) fgLecturaObs.disconnect();
+    fgState.leido = fgState.leido || {};
+    const L = fgState.leido[sec.id] || (fgState.leido[sec.id] = { inicio: Date.now() });
+    fgSave();
+    const min = fgMinLectura(sec);
+    const tick = () => {
+        const btn = document.getElementById('fg-leido-btn'), msg = document.getElementById('fg-leido-msg');
+        if (!btn) { clearInterval(fgLecturaTimer); return; }
+        const falta = Math.ceil(min - (Date.now() - L.inicio) / 1000);
+        const listo = L.alFinal && falta <= 0;
+        btn.disabled = !listo;
+        msg.textContent = listo ? 'Listo. Cuando quieras, pasa a los ejercicios.'
+            : !L.alFinal ? 'Lee la materia hasta el final para desbloquear los ejercicios.'
+            : `Tómate tu tiempo: el botón se activa en ${Math.floor(falta / 60)}:${String(falta % 60).padStart(2, '0')}.`;
+    };
+    fgLecturaObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { L.alFinal = true; fgSave(); tick(); } });
+    fgLecturaObs.observe(document.getElementById('fg-fin-materia'));
+    tick(); fgLecturaTimer = setInterval(tick, 1000);
+}
 function fgRender() {
     document.getElementById('fg-tabs').innerHTML = FG_SECCIONES.map(s => {
         const p = fgSecProgreso(s);
         return `<button class="fg-tab ${s.id === fgSec ? 'on' : ''} ${p.hechos === p.total ? 'full' : ''}" onclick="fgSec='${s.id}';fgRender();window.scrollTo(0,0)">
-            <b>${s.corto}</b><small>${p.hechos}/${p.total} hechos</small></button>`;
+            <b>${s.corto}</b><small>${fgLeido(s.id) ? p.hechos + '/' + p.total + ' hechos' : 'Materia por leer'}</small></button>`;
     }).join('');
     const sec = FG_SECCIONES.find(s => s.id === fgSec);
     const p = fgSecProgreso(sec);
+    clearInterval(fgLecturaTimer); if (fgLecturaObs) fgLecturaObs.disconnect();
+    if (!fgLeido(sec.id)) {
+        document.getElementById('fg-body').innerHTML = `
+        <div class="fg-repaso fg-materia"><div class="fg-materia-h">Materia · ${sec.nombre}</div>
+            <div class="fg-repaso-body">${sec.repaso}</div></div>
+        <div class="fg-send" id="fg-fin-materia"><b>¿Terminaste de leer?</b> Los ${p.total} ejercicios de este tema aparecen al pasar a la práctica. Si algo no se entendió, vuelve a leerlo antes de seguir.
+            <div class="fg-btns"><button class="fg-btn big" id="fg-leido-btn" disabled onclick="fgTerminarLectura('${sec.id}')">Ya leí la materia: ir a los ejercicios</button></div>
+            <div class="st" id="fg-leido-msg"></div></div>`;
+        fgActivarLectura(sec);
+        return;
+    }
     document.getElementById('fg-body').innerHTML = `
-        <details class="fg-repaso" ${p.hechos === 0 ? 'open' : ''}><summary>Repaso: ${sec.nombre} (léelo antes de empezar)</summary>
+        <details class="fg-repaso"><summary>Volver a leer la materia: ${sec.nombre}</summary>
             <div class="fg-repaso-body">${sec.repaso}</div></details>
         ${sec.ej.map(e => fgEjHTML(e)).join('')}
         <div class="fg-send">
@@ -2037,7 +2091,7 @@ function fgRender() {
             <div class="fg-btns"><button class="fg-btn" onclick="fgEnviarSeccion('${sec.id}')">Enviar avance al papá</button>
             ${FG_SECCIONES.findIndex(s => s.id === sec.id) < FG_SECCIONES.length - 1 ? `<button class="fg-btn sec" onclick="fgSec='${FG_SECCIONES[FG_SECCIONES.findIndex(s => s.id === sec.id) + 1].id}';fgRender();window.scrollTo(0,0)">Siguiente sección →</button>` : `<button class="fg-btn sec" onclick="openFisicaEnsayo()">Ir al ensayo →</button>`}</div>
             <div class="st" id="fg-send-st">${fgState.enviadas[sec.id] ? 'Último envío: ' + new Date(fgState.enviadas[sec.id]).toLocaleString('es-CL') : 'Se envía solo cuando terminas todos los ejercicios de la sección.'}</div>
-        </div>`;
+        </div>`;    fgCorregirPendientes(sec);
 }
 function fgEjHTML(e) {
     const st = fgEjState(e.id);
@@ -2055,15 +2109,20 @@ function fgEjHTML(e) {
             <option value="">— elige —</option>${p.opts.map((o, k) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${o}</option>`).join('')}</select>${mark}</div>`;
         return `<div class="fg-parte txt"><label>${p.label}:</label><textarea ${dis} oninput="fgSet('${e.id}',${i},this.value)" placeholder="Escribe con tus palabras…">${fgEsc(v)}</textarea></div>`;
     }).join('');
-    const estHTML = est && est !== 'pend' ? `<span class="fg-est" style="color:${FG_EST[est][1]}">${FG_EST[est][0]}</span>` : (est === 'pend' ? '<span class="fg-est" style="color:var(--text-dim)">Autoevalúate ↓</span>' : '');
-    const self = st.rev && hasTxt ? `<div class="fg-self">Compara lo que escribiste con la pauta. ¿Cómo te fue en la explicación?<br>
-        ${[['ok', 'La tenía bien'], ['parcial', 'Me faltó algo'], ['mal', 'La tenía mal']].map(([k, l]) => `<button class="fg-btn sec ${st.self === k ? 'sel' : ''}" onclick="fgSelf('${e.id}','${k}')">${l}</button>`).join('')}</div>` : '';
+    const estHTML = est && est !== 'pend' ? `<span class="fg-est" style="color:${FG_EST[est][1]}">${FG_EST[est][0]}</span>` : (est === 'pend' ? '<span class="fg-est" style="color:var(--text-dim)">Corrigiendo…</span>' : '');
+    let self = '';
+    if (st.rev && hasTxt) {
+        const ia = st.ia || {};
+        self = ia.nota ? `<div class="fg-corr ${ia.nota}"><b class="t">Corrección de tu explicación (${FG_EST[ia.nota][0].toLowerCase()}): </b>${fgEsc(ia.comentario)}</div>`
+             : ia.error ? `<div class="fg-corr mal">No se pudo corregir tu explicación ahora. <button class="fg-btn sec" onclick="fgCorregirIA('${e.id}')">Intentar de nuevo</button></div>`
+             : `<div class="fg-corr">Corrigiendo tu explicación…</div>`;
+    }
     return `<div class="fg-ej ${est && est !== 'pend' ? est : ''}" id="fg-${e.id}">
         <div class="fg-ej-head"><span class="fg-id">${e.id}</span><span class="fg-niv ${e.n === 3 ? 'n3' : ''}">${['', 'Directo', 'De prueba', 'Desafío'][e.n]}</span>${estHTML}</div>
         <div class="fg-q">${e.q}</div>${e.fig || ''}
         <div class="fg-partes">${partes}</div>
         <div class="fg-btns">${st.rev ? `<button class="fg-btn sec" onclick="fgReintentar('${e.id}')">Intentar de nuevo</button>` : `<button class="fg-btn" onclick="fgRevisar('${e.id}')">Revisar</button>`}</div>
-        <div class="fg-sol ${st.rev ? 'show' : ''}"><b class="t">Pauta: </b>${e.sol}</div>${self}</div>`;
+        ${self}<div class="fg-sol ${st.rev && (!hasTxt || (st.ia && (st.ia.nota || st.ia.error))) ? 'show' : ''}"><b class="t">Pauta: </b>${e.sol}</div></div>`;
 }
 function fgFind(id) { for (const s of FG_SECCIONES) { const e = s.ej.find(x => x.id === id); if (e) return [s, e]; } return [null, null]; }
 function fgSet(id, i, v) { const st = fgEjState(id); st.v[i] = v; fgSave(); }
@@ -2077,7 +2136,7 @@ function fgRenderTabsOnly() {
     document.getElementById('fg-tabs').innerHTML = FG_SECCIONES.map(s => {
         const p = fgSecProgreso(s);
         return `<button class="fg-tab ${s.id === fgSec ? 'on' : ''} ${p.hechos === p.total ? 'full' : ''}" onclick="fgSec='${s.id}';fgRender();window.scrollTo(0,0)">
-            <b>${s.corto}</b><small>${p.hechos}/${p.total} hechos</small></button>`;
+            <b>${s.corto}</b><small>${fgLeido(s.id) ? p.hechos + '/' + p.total + ' hechos' : 'Materia por leer'}</small></button>`;
     }).join('');
 }
 function fgRevisar(id) {
@@ -2086,14 +2145,38 @@ function fgRevisar(id) {
     const vacias = e.partes.filter((p, i) => p.t !== 'txt' && (st.v[i] == null || String(st.v[i]).trim() === '')).length;
     const txtVacio = e.partes.some((p, i) => p.t === 'txt' && (!st.v[i] || st.v[i].trim().length < 5));
     if ((vacias || txtVacio) && !confirm('Te faltan respuestas en este ejercicio. ¿Revisar igual?')) return;
-    st.rev = true; st.intentos = (st.intentos || 0) + 1;
+    st.rev = true; st.intentos = (st.intentos || 0) + 1; st.ia = null;
     if (!st.primer) st.primerV = [...st.v];
     fgAfterChange(sec, e, st);
+    if (e.partes.some(p => p.t === 'txt')) fgCorregirIA(id);
 }
-function fgSelf(id, k) { const [sec, e] = fgFind(id); const st = fgEjState(id); st.self = k; fgAfterChange(sec, e, st); }
+// La parte escrita la corrige Claude en el servidor (POST /api/app/santi/corregir).
+function fgPedirCorreccion(ejercicio, pregunta, pauta, respuesta, numeros) {
+    return fetch('/api/app/santi/corregir', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ejercicio, pregunta, pauta, respuesta, numeros }) })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+const fgCorrigiendo = new Set();
+function fgCorregirIA(id) {
+    const [sec, e] = fgFind(id);
+    const st = fgEjState(id);
+    if (fgCorrigiendo.has(id)) return;
+    fgCorrigiendo.add(id);
+    st.ia = null; fgRerenderEj(id);
+    const respuesta = e.partes.map((p, i) => p.t === 'txt' ? fgPlain(p.label) + ': ' + (st.v[i] || '') : null).filter(Boolean).join('\n');
+    const numeros = e.partes.map((p, i) => p.t !== 'txt' ? `${fgPlain(p.label)} = ${p.t === 'opt' ? (p.opts[st.v[i]] || '—') : (st.v[i] || '—')} (${fgCheck(p, st.v[i]) ? 'correcto' : 'incorrecto'})` : null).filter(Boolean).join('; ');
+    fgPedirCorreccion(e.id, fgPlain(e.q), fgPlain(e.sol), respuesta, numeros)
+        .then(j => { fgCorrigiendo.delete(id); st.ia = { nota: j.nota, comentario: j.comentario }; fgAfterChange(sec, e, st); })
+        .catch(() => { fgCorrigiendo.delete(id); st.ia = { error: true }; fgSave(); fgRerenderEj(id); });
+}
+// Correcciones que quedaron a medias (se cerró la página mientras corregía): se piden de nuevo.
+function fgCorregirPendientes(sec) {
+    sec.ej.forEach(e => { const st = fgState.guia[e.id];
+        if (st && st.rev && !(st.ia && (st.ia.nota || st.ia.error)) && e.partes.some(p => p.t === 'txt')) fgCorregirIA(e.id); });
+}
 function fgAfterChange(sec, e, st) {
     const est = fgEstado(e, st);
-    if (est && est !== 'pend' && !st.primer) st.primer = est;
+    if (est && est !== 'pend' && !st.primer) { st.primer = est; if (st.ia && st.ia.nota) st.iaPrimera = st.ia; }
     fgSave();
     fgRerenderEj(e.id);
     const p = fgSecProgreso(sec);
@@ -2101,7 +2184,7 @@ function fgAfterChange(sec, e, st) {
 }
 function fgReintentar(id) {
     const st = fgEjState(id);
-    st.rev = false; st.self = null;
+    st.rev = false; st.ia = null;
     fgSave(); fgRerenderEj(id);
 }
 function fgResumenResp(e, vals) {
@@ -2125,7 +2208,8 @@ function fgEnviarSeccion(secId) {
         const fallas = e.partes.map((p, i) => p.t !== 'txt' && !fgCheck(p, vals[i]) ? fgPlain(p.label) : null).filter(Boolean);
         const diag = [];
         if (fallas.length) diag.push('falló ' + fallas.join('; '));
-        if (st.self && st.self !== 'ok') diag.push('en la explicación se autoevaluó: ' + (st.self === 'mal' ? 'la tenía mal' : 'le faltó algo'));
+        const ia1 = st.iaPrimera || st.ia;
+        if (ia1 && ia1.nota && ia1.nota !== 'ok') diag.push('explicación ' + (ia1.nota === 'mal' ? 'mal' : 'incompleta') + ': ' + ia1.comentario);
         const resp = fgResumenResp(e, vals);
         return { n: k + 1, eje: sec.id, titulo: e.id + ' ' + e.t,
             elegida: st.rev || st.primer ? (((resp || '') + (txt.trim() ? ' «' + txt.trim().slice(0, 300) + '»' : '')).trim() || '(nada)') : null,
@@ -2133,7 +2217,7 @@ function fgEnviarSeccion(secId) {
             error: est === 'ok' ? null : (diag.join(' · ') || null),
             intentos: st.intentos || 0 };
     });
-    const r = { prueba: 'fisica-guia-' + sec.id, titulo: 'Guía Física · ' + sec.nombre, correctas: det.filter(d => d.ok).length, total: det.length,
+    const r = { prueba: 'fisica-guia-' + sec.id, titulo: 'Guía Física · ' + sec.nombre + (fgLeido(sec.id) ? ` (leyó la materia en ${Math.max(1, Math.round((fgState.leido[sec.id].fin - fgState.leido[sec.id].inicio) / 60000))} min)` : ''), correctas: det.filter(d => d.ok).length, total: det.length,
         nota: fgNota(det.filter(d => d.ok).length, det.length), porEje: { [sec.id]: { nombre: sec.nombre, correctas: det.filter(d => d.ok).length, total: det.length } }, detalle: det };
     const el = document.getElementById('fg-send-st');
     if (el) { el.className = 'st'; el.textContent = 'Enviando al papá…'; }
@@ -2161,7 +2245,7 @@ function feRender() {
             <p>Este ensayo es como la prueba de verdad. Hazlo <b>el jueves 10</b>, después de terminar la guía.</p>
             <ul><li><b>90 minutos</b>, sin mirar la guía ni el cuaderno. Ten a mano lápiz, papel y calculadora.</li>
             <li><b>Parte I:</b> 28 preguntas de alternativas (1 punto cada una).</li>
-            <li><b>Parte II:</b> 5 de desarrollo (4 puntos cada una). Escribe los resultados en las casillas y el desarrollo en el recuadro. La última la corrige el papá.</li>
+            <li><b>Parte II:</b> 5 de desarrollo (4 puntos cada una). Escribe los resultados en las casillas y el desarrollo en el recuadro.</li>
             <li>Datos: calores específicos (agua 1 · hielo 0,5 · aluminio 0,22 · hierro 0,11 · cobre 0,09), L<sub>f</sub> = 80 cal/g, L<sub>v</sub> = 540 cal/g, F = 0,009·q₁·q₂/d² (μC y metros).</li>
             <li>Puedes cerrar y seguir después: tus respuestas se guardan. Al entregar, el resultado le llega al papá.</li></ul>
             <button class="fg-btn big" onclick="feEmpezar()">Comenzar ensayo</button></div>`;
@@ -2171,7 +2255,7 @@ function feRender() {
     let h = '';
     if (done) {
         h += `<div class="fe-res"><div class="big">${R.puntos_txt} de ${R.total_auto} puntos · nota ${R.nota}</div>
-            <div style="color:var(--text-dim);font-size:.85rem;margin:4px 0 12px">Alternativas: ${R.mc_ok}/28 · Desarrollo (corregido solo): ${R.des_txt}/16 · La pregunta E33 la corrige el papá.</div>
+            <div style="color:var(--text-dim);font-size:.85rem;margin:4px 0 12px">Alternativas: ${R.mc_ok}/28 · Desarrollo: ${R.des_txt}/${R.total_auto - 28}${R.e33_pend ? ' · La pregunta E33 no se pudo corregir: la revisa el papá.' : ''}</div>
             ${Object.entries(R.porEje).map(([k, v]) => `<div class="eje"><span>${v.nombre}</span><span class="bar"><i style="width:${Math.round(100 * v.correctas / v.total)}%"></i></span><span>${v.correctas}/${v.total}</span></div>`).join('')}
             <div class="st" id="fe-send-st" style="margin-top:12px;font-size:.88rem">${s.enviado ? '<span style="color:var(--green)">✓ Resultado enviado al papá</span>' : ''}</div>
             <div class="fg-btns"><button class="fg-btn sec" onclick="feReiniciar()">Borrar y hacer de nuevo</button><button class="fg-btn sec" onclick="openFisicaGuia()">Volver a la guía</button></div></div>
@@ -2192,8 +2276,9 @@ function feRender() {
     FE_DES.forEach((q, k) => {
         const id = 'E' + (29 + k), v = s.des[k] || [];
         const pr = done ? R.des[k] : null;
-        h += `<div class="fg-ej ${done && !q.papa ? (pr.frac === 1 ? 'ok' : pr.frac === 0 ? 'mal' : 'parcial') : ''}"><div class="fg-ej-head"><span class="fg-id">${id}</span><span class="fg-niv">${q.pts} puntos</span>
-            ${done ? `<span class="fg-est">${q.papa ? 'La corrige el papá' : fgFmt(Math.round(pr.pts * 10) / 10) + ' / ' + q.pts + ' pts'}</span>` : ''}</div>
+        const pend = done && pr.frac === null;
+        h += `<div class="fg-ej ${done && !pend ? (pr.frac === 1 ? 'ok' : pr.frac === 0 ? 'mal' : 'parcial') : ''}"><div class="fg-ej-head"><span class="fg-id">${id}</span><span class="fg-niv">${q.pts} puntos</span>
+            ${done ? `<span class="fg-est">${pend ? 'La revisa el papá' : fgFmt(Math.round(pr.pts * 10) / 10) + ' / ' + q.pts + ' pts'}</span>` : ''}</div>
             <div class="fg-q">${q.q}</div>${q.fig || ''}<div class="fg-partes">${q.partes.map((p, i) => {
                 const val = v[i] == null ? '' : v[i];
                 if (p.t === 'num') {
@@ -2201,7 +2286,7 @@ function feRender() {
                     return `<div class="fg-parte"><label>${p.label}:</label><input type="text" inputmode="decimal" class="${ck === null ? '' : ck ? 'ok' : 'mal'}" value="${fgEsc(val)}" ${done ? 'disabled' : ''} oninput="feDes(${k},${i},this.value)"><span class="fg-u">${p.u || ''}</span>${done ? `<span class="fg-mark ${ck ? 'ok' : 'mal'}">${ck ? '✓' : '✗ era ' + fgFmt(p.ans)}</span>` : ''}</div>`;
                 }
                 return `<div class="fg-parte txt"><label>${p.label}:</label><textarea ${done ? 'disabled' : ''} oninput="feDes(${k},${i},this.value)">${fgEsc(val)}</textarea></div>`;
-            }).join('')}</div>${done ? `<div class="fg-sol show"><b class="t">Pauta: </b>${q.sol}</div>` : ''}</div>`;
+            }).join('')}</div>${done && pr.ia ? `<div class="fg-corr ${pr.ia.nota}"><b class="t">Corrección: </b>${fgEsc(pr.ia.comentario)}</div>` : ''}${done ? `<div class="fg-sol show"><b class="t">Pauta: </b>${q.sol}</div>` : ''}</div>`;
     });
     if (!done) h += `<div class="fg-btns" style="margin:10px 0 40px"><button class="fg-btn big" onclick="feEntregar()">Entregar ensayo</button></div>`;
     body.innerHTML = h;
@@ -2238,20 +2323,24 @@ function feAnalizar() {
         const v = s.des[k] || [];
         const nums = q.partes.map((p, i) => [p, i]).filter(([p]) => p.t === 'num');
         const okN = nums.filter(([p, i]) => fgCheck(p, v[i])).length;
-        const frac = q.papa ? null : okN / nums.length;
-        const pts = q.papa ? 0 : q.pts * frac;
+        const ia = q.ia ? (s.ia || {})[k] : null;
+        const papa = q.ia && !(ia && ia.nota);
+        const frac = papa ? null : q.ia ? { ok: 1, parcial: 0.5, mal: 0 }[ia.nota] : okN / nums.length;
+        const pts = papa ? 0 : q.pts * frac;
         desPts += pts;
-        des.push({ pts, frac });
+        des.push({ pts, frac, ia: ia && ia.nota ? ia : null });
         const txt = q.partes.map((p, i) => p.t === 'txt' ? (v[i] || '') : null).filter(x => x !== null).join(' | ');
-        if (!q.papa) { porEje[q.tm].total++; if (frac === 1) porEje[q.tm].correctas++; }
-        det.push({ n: 29 + k, eje: q.tm, titulo: q.t + (q.papa ? ' (corregir a mano)' : ` (${fgFmt(Math.round(pts * 10) / 10)}/${q.pts} pts)`),
+        if (!papa) { porEje[q.tm].total++; if (frac === 1) porEje[q.tm].correctas++; }
+        det.push({ n: 29 + k, eje: q.tm, titulo: q.t + (papa ? ' (no se pudo corregir: revisar a mano)' : ` (${fgFmt(Math.round(pts * 10) / 10)}/${q.pts} pts)`),
             elegida: ((nums.map(([p, i]) => v[i] || '—').join(' · ') || '') + (txt.trim() ? ' «' + txt.trim().slice(0, 300) + '»' : '')).trim(),
-            correcta: nums.map(([p]) => fgFmt(p.ans)).join(' · ') || '(ver pauta)', ok: q.papa ? false : frac === 1,
-            blanco: !txt.trim() && nums.every(([p, i]) => !v[i]), error: q.papa ? 'revisar el desarrollo' : frac < 1 ? `${okN}/${nums.length} resultados correctos` : null });
+            correcta: nums.map(([p]) => fgFmt(p.ans)).join(' · ') || '(ver pauta)', ok: papa ? false : frac === 1,
+            blanco: !txt.trim() && nums.every(([p, i]) => !v[i]),
+            error: papa ? 'revisar el desarrollo' : q.ia ? (frac < 1 ? 'corrección: ' + ia.comentario : null) : frac < 1 ? `${okN}/${nums.length} resultados correctos` : null });
     });
-    const totalAuto = FE_MC.length + FE_DES.filter(q => !q.papa).reduce((a, q) => a + q.pts, 0);
+    const e33_pend = FE_DES.some((q, k) => q.ia && !((s.ia || {})[k] || {}).nota);
+    const totalAuto = FE_MC.length + FE_DES.filter((q, k) => !(q.ia && !((s.ia || {})[k] || {}).nota)).reduce((a, q) => a + q.pts, 0);
     const puntos = mcOk + desPts;
-    return { mc_ok: mcOk, des, des_txt: fgFmt(Math.round(desPts * 10) / 10), puntos, puntos_txt: fgFmt(Math.round(puntos * 10) / 10), total_auto: totalAuto,
+    return { e33_pend, mc_ok: mcOk, des, des_txt: fgFmt(Math.round(desPts * 10) / 10), puntos, puntos_txt: fgFmt(Math.round(puntos * 10) / 10), total_auto: totalAuto,
         nota: fgNota(puntos, totalAuto), porEje, detalle: det,
         duracion_min: Math.round((Date.now() - s.start) / 60000) };
 }
@@ -2259,14 +2348,24 @@ function feEntregar() {
     const s = feS();
     const blancos = s.mc.filter(x => x == null).length;
     if (!confirm(blancos ? `Tienes ${blancos} alternativas sin responder. ¿Entregar igual?` : '¿Entregar el ensayo? Después no se puede cambiar.')) return;
-    s.entregada = true; s.resultado = feAnalizar(); s.enviado = false;
-    clearInterval(feTimer); fgSave(); feRender(); window.scrollTo(0, 0); feEnviar();
+    s.entregada = true; s.enviado = false; s.ia = {};
+    clearInterval(feTimer); fgSave();
+    document.getElementById('fe-body').innerHTML = '<div class="fe-intro">Corrigiendo tu ensayo… (puede tardar unos segundos)</div>';
+    window.scrollTo(0, 0);
+    const pedidos = FE_DES.map((q, k) => {
+        if (!q.ia) return Promise.resolve();
+        const v = s.des[k] || [];
+        const resp = q.partes.map((p, i) => p.t === 'txt' ? (v[i] || '') : null).filter(x => x !== null).join('\n');
+        return fgPedirCorreccion('E' + (29 + k), fgPlain(q.q), fgPlain(q.sol), resp, '')
+            .then(j => { s.ia[k] = { nota: j.nota, comentario: j.comentario }; }).catch(() => {});
+    });
+    Promise.all(pedidos).then(() => { s.resultado = feAnalizar(); fgSave(); feRender(); feEnviar(); });
 }
 function feEnviar() {
     const s = feS(), R = s.resultado;
     const body = { prueba: 'fisica-ensayo-global', titulo: 'Ensayo Prueba Global de Física (8° básico)', correctas: Math.round(R.puntos), total: R.total_auto,
         nota: R.nota, porEje: R.porEje, detalle: R.detalle, duracion_min: R.duracion_min, tiempo_activo_min: R.duracion_min,
-        puntos: R.puntos, nota_aclaracion: 'Sobre 44 puntos corregidos solos; E33 (4 pts) la corrige el papá.' };
+        puntos: R.puntos, nota_aclaracion: R.e33_pend ? 'Sobre 44 puntos: E33 no se pudo corregir y queda para el papá.' : 'Sobre 48 puntos; E33 la corrigió Claude.' };
     const el = () => document.getElementById('fe-send-st');
     if (el()) el().innerHTML = 'Enviando resultado al papá…';
     fetch('/api/app/santi/resultado', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
